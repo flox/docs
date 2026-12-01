@@ -397,6 +397,71 @@ nix config show | grep substituters
 
 `cache.flox.dev` should now appear in the `substituters` line.
 
+### Package downloads are slow on networks that limit each connection
+
+#### Symptoms
+
+The first `flox activate` or `flox install` of an environment downloads
+packages at a low, flat rate, even on a fast connection.
+In reported cases, the rate was about 1 MB/s.
+This happens on some corporate networks, virtual private networks, and cloud
+machines.
+
+#### Cause
+
+Nix downloads every package from a binary cache over a single HTTP/2
+connection.
+When the network limits the speed of each connection,
+that limit applies to the whole download.
+With HTTP/2 turned off, Nix opens many connections in parallel.
+Each connection is still limited,
+but together they download faster.
+
+#### Solution
+
+Turn off HTTP/2 for the Nix daemon.
+This requires root access.
+
+1. Add the setting to `/etc/nix/nix.conf`:
+
+    ```bash
+    echo "http2 = false" | sudo tee -a /etc/nix/nix.conf
+    ```
+
+    Put it in `/etc/nix/nix.conf`, not `/etc/nix/flox.conf`,
+    because Flox upgrades replace `flox.conf`.
+
+2. Restart the `nix-daemon`:
+
+    * Linux:
+        ```bash
+        sudo systemctl stop nix-daemon.service
+        sudo systemctl restart nix-daemon.socket
+        ```
+    * macOS:
+        ```bash
+        sudo launchctl kickstart -k -p system/org.nixos.nix-daemon
+        ```
+
+3. Verify the change took effect:
+
+    ```bash
+    nix config show http2
+    ```
+
+    The output should be `false`.
+
+<Note>
+  Setting `http2 = false` in `~/.config/nix/nix.conf` or `NIX_CONFIG` has no
+  effect, because the daemon ignores this setting from users who are not
+  trusted.
+  `nix config show` still reports the user setting as applied.
+
+  Only apply this change if you see the symptoms above.
+  On networks without per-connection limits, downloads can be slower with
+  HTTP/2 turned off.
+</Note>
+
 ## Reporting issues
 
 If your issue is not covered here, ask for help in our
