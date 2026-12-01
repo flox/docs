@@ -1,0 +1,72 @@
+---
+title: "flox activate print hook"
+---
+
+## NAME
+
+flox-activate-print-hook - print the Flox prompt hook without activating
+an environment
+
+## SYNOPSIS
+
+```text
+flox [<general-options>] activate print-hook
+```
+
+## DESCRIPTION
+
+Prints shell code that adds the Flox auto-activation prompt hook. Source
+the output in an interactive shell to enable auto-activation without
+activating a default environment.
+
+To add the prompt hook to your shell, add the command to your shell’s
+startup file:
+
+Bash (`~/.bashrc`) and Zsh (`~/.zshrc`):
+
+```bash
+eval "$(flox activate print-hook)"
+```
+
+Fish (`~/.config/fish/config.fish`):
+
+```fish
+flox activate print-hook | source
+```
+
+Tcsh (`~/.tcshrc`):
+
+```tcsh
+eval "`flox activate print-hook`"
+```
+
+Any in-place activation, such as `eval "$(flox activate -D)"`, already
+adds the hook, so `print-hook` is not needed as well. The command fails
+if `disable_hook = true`.
+
+See the *AUTO-ACTIVATION* section of
+[`flox-activate`](/man/flox-activate) for how the hook decides which
+environments to activate.
+
+## OPTIONS
+
+### General Options
+
+`-h`, `--help`  
+Prints help information.
+
+The following options can be passed when running any `flox` subcommand
+but must be specified *before* the subcommand.
+
+`-v`, `--verbose`  
+Increase logging verbosity. Invoke multiple times for increasing detail.
+
+`-q`, `--quiet`  
+Silence logs except for errors.
+
+## SEE ALSO
+
+[`flox-activate`](/man/flox-activate),
+[`flox-activate-allow`](/man/flox-activate-allow),
+[`flox-activate-deny`](/man/flox-activate-deny),
+[`flox-config`](/man/flox-config)
