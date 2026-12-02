@@ -9,6 +9,11 @@ access your FloxHub account has. Use one wherever the usual
 container, or on any machine without a browser. Personal access tokens begin
 with `flox_pat_` and are available on every plan.
 
+If you can open a browser on another device, run
+[`flox auth login --wait`](/man/flox-auth) instead. It prints a URL and a
+one-time code, then waits while you approve the login in any browser. For
+unattended use, such as CI, use a token.
+
 <Note>
   Personal access tokens require **Flox CLI 1.14.0 or newer**. Earlier releases
   do not recognize the token format.
