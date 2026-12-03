@@ -50,20 +50,20 @@ To run `flox agent` commands such as `flox agent list`, each person turns on bet
 ## Activate your stack from any project
 
 Keep the stack in its own folder, such as `~/my-agent`.
-From your project's folder, activate the stack with `-d` and start Claude Code:
+From your project's folder, start the stack's agent in one command:
 
 ```bash
 flox activate -d ~/my-agent -- claude
 ```
 
 Claude Code starts in your project's folder, with the stack's plugins.
-When you quit it, you are back in your own shell.
+When you quit it, you are back in your own shell, and nothing stays activated.
+It works like [`flox run`](/man/flox-run), for a stack.
 
-To start it more than once, activate the stack once per terminal, then run `claude` as often as you like:
+Start another harness the stack holds with `flox agent launch`, the same way:
 
-```console
-$ flox activate -d ~/my-agent
-$ claude
+```bash
+flox activate -d ~/my-agent -- flox agent launch agent-deck
 ```
 
 If you pushed the stack to FloxHub with [`flox push`](/man/flox-push), use its name in place of its folder.
@@ -72,6 +72,16 @@ This works on any computer logged in to FloxHub:
 ```console
 $ flox activate -r <owner>/my-agent -- claude
 ```
+
+To start it more than once, activate the stack once per terminal, then run `claude` as often as you like:
+
+```console
+$ flox activate -d ~/my-agent
+$ claude
+```
+
+Activating a stack doesn't start its agent.
+To make it do that, see [Start the agent when you activate](#start-the-agent-when-you-activate).
 
 ## Put the stack in your default environment
 
@@ -84,6 +94,38 @@ flox install -D agent-stacks/claude-code flox/flox-agent agent-stacks/agent-plug
 Include `flox/claude` in it too: open its manifest with `flox edit -D`, and add the same `[include]` entry as above.
 Then `claude` starts the stack in any folder, like the `claude` you ran before.
 In a terminal that didn't activate your default environment at startup, run `flox activate -D` first.
+
+## Start the agent when you activate
+
+`flox activate` starts a stack's agent only if you ask it to.
+To have it start Claude Code every time, open the stack's manifest with [`flox edit`](/man/flox-edit), and add one line for your shell to the `[profile]` section.
+For Zsh:
+
+```toml
+[profile]
+zsh = 'if [[ $- == *i* ]]; then claude; fi'
+```
+
+The line for each shell:
+
+| Shell | Line |
+| ----- | ---- |
+| Bash | `bash = 'if [[ $- == *i* ]]; then claude; fi'` |
+| Zsh | `zsh = 'if [[ $- == *i* ]]; then claude; fi'` |
+| Fish | `fish = 'status is-interactive; and claude'` |
+| tcsh | `tcsh = 'if ($?prompt) claude'` |
+
+Now `flox activate -d ~/my-agent`, run from your project's folder, starts Claude Code there.
+When you quit it, you are in the activated shell.
+For another harness, put `flox agent launch <name>` in place of `claude`.
+
+The line runs only in an interactive shell, so `flox activate -- <command>`, `flox activate -c`, and scripts don't start the agent.
+Put it under your shell's name, not under `common`.
+Every shell runs `common`, and it runs before `flox/claude` puts its `claude` first on `PATH`, so `claude` there starts without the stack's plugins.
+
+The line also runs when the stack is activated in place in an interactive shell: from your shell's startup file, or by [auto-activation](/concepts/auto-activation) when you `cd` into the stack's folder.
+Keep it in a stack you activate yourself.
+Don't add it to a project's shared environment, where it would start the agent for everyone who activates it.
 
 ## Good to know
 
