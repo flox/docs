@@ -107,7 +107,7 @@ scipy.pkg-group = "ml"
 
 ### Choosing a stability
 
-Each package group resolves against catalog revisions of a single **stability**. A stability is a branch of the Flox fork of `nixpkgs` that updates on its own schedule, from `unstable`, which updates daily, to `lts`, which updates every 6 months. See [Stabilities](/concepts/base-catalog#stabilities) for the available stabilities and their schedules.
+Each package group resolves against catalog revisions of a single **stability**. A stability is a branch of the Flox fork of `nixpkgs` that updates on its own schedule, from `unstable`, which updates daily, to `lts`, which updates every 6 months. See [Stabilities](/concepts/base-catalog#stabilities) for the available stabilities and their schedules. To see which stabilities have each version of a package, run `flox show --all <pkg-path>`.
 
 Set `stability` for a package group in the `[pkg-groups]` section, or for every package group with `options.stability`:
 

@@ -64,6 +64,13 @@ file:
   `flox deactivate`.
 </Note>
 
+To install the hook without activating an environment, add
+[`flox activate print-hook`](/man/flox-activate-print-hook) to your shell's
+startup file instead, for example `eval "$(flox activate print-hook)"` in
+`~/.bashrc` or `~/.zshrc`.
+See the man page for Fish and Tcsh.
+The command fails if `disable_hook = true`.
+
 ## How it works
 
 Once the hook is installed, it runs on every prompt (or directory change,
