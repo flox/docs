@@ -27,7 +27,7 @@ The agent replaces the `flox agent` process, so its exit status and terminal are
 The agent is found on `PATH`, so the environment's harness wins over one installed elsewhere.
 When the agent comes from outside the Nix store, such as a copy installed with npm or Homebrew, launch warns and runs it anyway.
 
-Each launch stages the plugins in its own folder under `.flox/cache/agent-stacks/launch/` and hands that to the agent.
+Each launch stages the plugins in its own folder under `$FLOX_ENV_CACHE/agent-stacks/launch/`, the activated environment's cache, and hands that to the agent.
 Staged files are links into the installed packages, so nothing is copied.
 Your own agent configuration, such as `~/.claude` and your login, is not changed.
 
@@ -58,7 +58,7 @@ Global options go before `launch`: `flox agent --config-dir ./cfg launch claude`
 | Option | Default | Effect |
 | ------ | ------- | ------ |
 | `--dir <path>` | `$FLOX_ENV/share` | Read plugins from `<path>/agent-plugins` |
-| `--config-dir <path>` | `$FLOX_ENV_PROJECT/.flox/cache/agent-stacks` | Where launches are staged |
+| `--config-dir <path>` | `$FLOX_ENV_CACHE/agent-stacks` | Where launches are staged |
 
 ## Sandboxes
 
