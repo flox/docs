@@ -9,6 +9,52 @@ order. Subscribe to the [RSS feed](/changelog/rss.xml) to follow along.
 
 {/* changelog:insert */}
 
+<Update label="December 1" description="v1.21.0">
+  ## Set up auto-activation without activating an environment
+
+  You print the prompt hook with `flox activate print-hook` and add the
+  line for your shell to its startup file. You get auto-activation without
+  activating an environment in that file. See
+  [install the prompt hook](/concepts/auto-activation#install-the-prompt-hook).
+
+  ## Log in where there is no terminal
+
+  You run `flox auth login --wait` when you work where there is no
+  terminal, such as when an AI agent runs Flox for you. It prints a URL
+  and a one-time code, then waits for you to approve the login in a
+  browser. See [`flox auth login`](/man/flox-auth#login).
+
+  ## See which stabilities carry each package version
+
+  You list the stabilities that have each version of a package with
+  `flox show --all`. You print the versions as JSON with
+  `flox show --json`. When a package or version is not available at the
+  stability of your `pkg-group`, the error names the stabilities that have
+  it and the `flox edit` change that selects one. See
+  [`flox show` options](/man/flox-show#show-options).
+
+  ## Also in this release
+
+  - Flox 1.21.0 is the last version that supports `x86_64-darwin` (Intel
+    Macs).
+  - You see a warning from `flox show` when the Flox Catalog reports a
+    package as deprecated, and you see a deprecation notice below each
+    deprecated result from `flox search`.
+  - When a custom catalog package is not signed by a trusted key, the
+    error lists the public keys that you can trust to use it.
+  - You select the nixpkgs fetcher for expression targets with
+    `FLOX_CATALOG_FLAKE_FETCHER` or the `catalog_flake_fetcher` config
+    option in `flox build` and `flox publish`.
+  - `flox auth`, `flox services`, `flox include` and `flox generations`
+    print help to stdout and exit successfully when you run them without a
+    subcommand, and `flox auth help` prints help instead of an error.
+
+  See the
+  [v1.21.0 release notes](https://github.com/flox/flox/releases/tag/v1.21.0)
+  for the full list of fixes.
+</Update>
+{/* changelog-id: flox/flox@v1.21.0 */}
+
 <Update label="November 17" description="v1.20.0">
   ## Build against a different catalog source without changing the lock
 
