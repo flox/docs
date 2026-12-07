@@ -137,6 +137,7 @@
               "concepts/nix-expression-builds",
               "concepts/catalog-imports",
               "concepts/publishing",
+              "concepts/build-coordinates",
               "concepts/secrets-management",
               "concepts/plugins",
               "concepts/flox-vs-containers"

@@ -1,0 +1,96 @@
+---
+title: "Build coordinates"
+description: "How build coordinates identify published builds, and how to compare them"
+---
+
+Every published build of a package has a build coordinate, such as `42.2.1078696`, which records what went into the build.
+FloxHub shows it on the build's page and uses it in the page's URL.
+
+## The three parts
+
+A coordinate has three numbers separated by dots, as in `42.2.1078696`:
+
+| Part | Example | What it records |
+| --- | --- | --- |
+| Source | `42` | The source revision the build was published from |
+| Catalog inputs | `2` | The set of catalog inputs the build was locked against |
+| Base | `1078696` | The base catalog revision the build was evaluated against |
+
+### Base catalog packages
+
+Packages from the base catalog, including nixpkgs packages and variants such as the [`flox-cuda`](/concepts/cuda-catalog-and-cache) packages, have no separate source and no catalog inputs.
+FloxHub shows their coordinate as one number, the base catalog revision, such as `1078696`.
+The build page's URL uses the full form, `1078696.0.1078696`.
+
+### Source
+
+The first number is the count of commits in the source revision's history, as `git rev-list --count <revision>` prints it.
+
+### Catalog inputs
+
+The middle number identifies the set of [catalog imports](/concepts/catalog-imports) the build was locked against.
+The set includes the inputs of those inputs, all the way down.
+
+- `0` means the build has no catalog inputs.
+  [Manifest builds](/concepts/manifest-builds) can't use catalog imports, so theirs is always `0`.
+  [Base catalog packages](#base-catalog-packages) have none either, and show the `0` only in the full form of their coordinate.
+- `1`, `2` and so on number each new set of inputs, in the order this package first used them.
+
+The set changes when you add or remove an import, or when any input changes, even when your own expression stays the same.
+An input changes when your package is built against a build of the imported package from a different source revision, or one with different catalog inputs of its own.
+A build of the imported package that differs only in its base catalog doesn't change the set.
+
+The number is a label for a set of inputs, not a count of inputs or a version.
+
+- When a package goes back to a set of inputs it used before, it goes back to that set's number.
+  A package whose inputs moved from set `1` to set `2` and back again reads `1` on its newest build.
+- Each package numbers its own sets, so two packages built against the same inputs can have different numbers.
+
+### Base
+
+The last number identifies the [base catalog](/concepts/base-catalog) revision the build was evaluated against.
+It counts commits in the base catalog's history, the same way the source number does, so a higher number is a newer base catalog.
+
+## Builds and derivations
+
+The system isn't part of the coordinate, because the source revision, catalog inputs and base catalog revision are the same on every system.
+A build is published for one or more systems, such as `x86_64-linux` and `aarch64-darwin`, and has a derivation for each.
+
+| Term | Meaning |
+| --- | --- |
+| Build | A published package, one entry in a version's list of builds on FloxHub. |
+| Build coordinate | The build's address. |
+| Derivation | What a build produces for one system. Its outputs are the store paths you install. |
+
+`flox publish` builds for the system it runs on.
+Publishing the same coordinate from another system adds that system's derivation to the same build.
+Each derivation has one or more outputs.
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#e8eef6','primaryBorderColor':'#7d96b8','primaryTextColor':'#1f2937','lineColor':'#7d96b8','clusterBkg':'#f4f6fa','clusterBorder':'#7d96b8','edgeLabelBackground':'#ffffff'}}}%%
+flowchart LR
+  build["Build<br/>42.2.1078696"] --> dx["Derivation<br/>x86_64-linux"]
+  build --> da["Derivation<br/>aarch64-darwin"]
+  dx --> ox@{ shape: procs, label: "Outputs" }
+  da --> oa@{ shape: procs, label: "Outputs" }
+```
+
+## Comparing builds
+
+The source number compares only between builds from the same branch of the same repository.
+
+- The source number counts one branch's history, so branches that diverged reuse the same numbers.
+  A `42.0.1078696` on two different branches is two different revisions of the code.
+- The catalog inputs number names the same set of inputs on every branch of a package, so it shows whether two builds of that package used the same inputs.
+- When a package's [source registration](/man/flox-publish#source-registration) moves to another branch or repository, its source number counts that history instead.
+  The newer build can then have a lower coordinate than the build before it.
+- The base catalog number compares across packages, and a higher number always means a newer base catalog.
+- The source and catalog inputs numbers mean something only within one package.
+
+## What a coordinate doesn't identify
+
+A coordinate names a build's inputs, not its exact output.
+Building the same inputs again doesn't always produce the same derivation.
+[Manifest builds](/concepts/manifest-builds) aren't fully reproducible, so two builds of the same inputs can produce different derivations.
+
+The environment's lockfile ([`manifest.lock`](/concepts/environments#manifest-lock)) records the store path of each package you installed, which identifies exactly what you got.
