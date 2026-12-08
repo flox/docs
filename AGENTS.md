@@ -9,7 +9,7 @@
 - Pages are MDX files with YAML frontmatter
 - Configuration lives in `docs.json`
 - Run `mint dev` to preview locally
-- Run `mint broken-links` to check links
+- Run `mint broken-links --check-anchors` to check links and anchors
 
 ## Terminology
 
@@ -80,6 +80,20 @@ Mintlify serves it from the repo rather than building it.
 - The `check-llms-txt` job in `.github/workflows/checks.yml` fails PRs where
   the committed file no longer matches what the generator produces. The
   daily man-page sync regenerates it too, so bot PRs arrive correct.
+
+## CI checks
+
+Every PR, and every merge queue run, must pass these checks. They run as
+jobs in `.github/workflows/checks.yml`, and the ruleset requires only its
+`Summary` job, which fails unless all of them succeed. Run the local
+command before pushing; `mint` comes from the Flox environment
+(`flox activate -- mint …`).
+
+| Check | Catches | Local command |
+| --- | --- | --- |
+| `check-site` | MDX parse errors, broken links and anchors | `mint validate && mint broken-links --check-anchors` |
+| `check-man-nav` | Man pages missing from the `docs.json` nav, or nav entries without a page | `./scripts/check-man-nav.sh` |
+| `check-llms-txt` | A committed `llms.txt` that the generator would change | `./scripts/generate-llms-txt.sh && git diff --exit-code llms.txt` |
 
 ## Changes that depend on an unreleased CLI version
 
