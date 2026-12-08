@@ -101,7 +101,7 @@ rss: true
 ---
 
 New releases, improvements, and fixes across Flox, in reverse-chronological
-order. Subscribe to the [RSS feed](/changelog/rss.xml) to follow along.
+order. Subscribe to the [RSS feed](https://flox.dev/docs/changelog/rss.xml) to follow along.
 
 {MARKER}
 """
