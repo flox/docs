@@ -186,6 +186,7 @@
             "group": "Environments",
             "pages": [
               "man/flox-activate",
+              "man/flox-activate-print-hook",
               "man/flox-deactivate",
               "man/flox-edit",
               "man/flox-delete",
