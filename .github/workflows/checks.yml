@@ -11,6 +11,27 @@ permissions:
   contents: read
 
 jobs:
+  # Mintlify builds the site after merge, so an MDX parse error or a broken
+  # link or anchor otherwise reaches flox.dev before anyone sees it. Run the
+  # same Mintlify CLI as local development, from this repo's Flox environment.
+  check-site:
+    runs-on: ubuntu-latest
+    env:
+      # Read by the Mintlify CLI to turn off its usage telemetry.
+      DO_NOT_TRACK: '1'
+    steps:
+      - name: Checkout docs
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+
+      - name: Install Flox
+        uses: flox/install-flox-action@3b80351ae97bbe063f264dc88fbd505507054963 # v2.5.3
+
+      - name: Validate the site build
+        run: flox activate -- mint validate
+
+      - name: Check links and anchors
+        run: flox activate -- mint broken-links --check-anchors
+
   # docs.json nav entries are maintained by hand while man/*.mdx is synced
   # from flox/flox, so the two can drift in either direction: a new command's
   # page can ship without a sidebar link, and a page retired upstream can
@@ -62,6 +83,7 @@ jobs:
     name: Summary
     if: always()
     needs:
+      - check-site
       - check-man-nav
       - check-llms-txt
     runs-on: ubuntu-latest
