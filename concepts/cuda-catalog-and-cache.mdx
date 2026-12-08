@@ -11,7 +11,7 @@ Flox users do not need to configure anything to search for, install, or define p
 
 Nix users first need to add `https://cache.flox.dev` to the list of `extra-substituters` and the Flox cache public key to `extra-trusted-public-keys` in `nix.conf`. However, there are a couple of other considerations Nix users need be aware of.
 
-This article covers how Flox and Nix users can consume pre-built CUDA packages from the Flox Catalog and Flox binary cache. **Flox users** can skip ahead to [Flox users: Getting pre-built CUDA dependencies from the Flox Catalog](#flox-users-getting-pre-built-cuda-dependencies-from-the-flox-catalog). **Nix users** can skip ahead to [Nix users: Getting CUDA packages from Flox's public binary cache](#nix-users-getting-cuda-packages-from-floxs-public-binary-cache).
+This article covers how Flox and Nix users can consume pre-built CUDA packages from the Flox Catalog and Flox binary cache. **Flox users** can skip ahead to [Flox users: Getting pre-built CUDA dependencies from the Flox Catalog](#flox-users-getting-pre-built-cuda-dependencies-from-the-flox-catalog). **Nix users** can skip ahead to [Nix users: Getting CUDA packages from the Flox public binary cache](#nix-users-getting-cuda-packages-from-the-flox-public-binary-cache).
 
 **Note**: The Flox binary cache depends on the voluntary work of the [Nixpkgs CUDA maintainers](https://nixos.org/community/teams/cuda/), who package and maintain NVIDIA's CUDA software for Nixpkgs. This team also tests PyTorch and other critical CUDA-accelerated packages against core NVIDIA CUDA dependencies, working tirelessly to make sure these packages build and link correctly against the ever-evolving NVIDIA CUDA stack. CUDA-on-Nix would not be a reality without them.
 
@@ -39,7 +39,7 @@ The same behavior applies to PyTorch, MAGMA, and other CUDA-enabled packages. No
 
 Instead of building these packages from source, Flox users can pull them pre-built from the Flox Catalog, while Nix users can pull matching store paths from the Flox binary cache. The next section covers how to do this with Flox.
 
-For instructions on what Nix users need to know and do to consume packages from the Flox binary cache, skip ahead to [Nix users: Getting CUDA packages from Flox's public binary cache](#nix-users-getting-cuda-packages-from-floxs-public-binary-cache).
+For instructions on what Nix users need to know and do to consume packages from the Flox binary cache, skip ahead to [Nix users: Getting CUDA packages from the Flox public binary cache](#nix-users-getting-cuda-packages-from-the-flox-public-binary-cache).
 
 
 ## Flox users: Getting pre-built CUDA dependencies from the Flox Catalog
@@ -84,7 +84,7 @@ To learn more about working with CUDA packages in the Flox Catalog, refer to the
 The remainder of this article covers how Nix users can consume packages from Flox's binary cache.
 
 
-## Nix users: Getting CUDA packages from Flox's public binary cache
+## Nix users: Getting CUDA packages from the Flox public binary cache
 
 Flox builds [Nixpkgs' `release-cuda` jobset](https://github.com/nixos/nixpkgs/blob/master/pkgs/top-level/release-cuda.nix) and publishes the built store paths to its public binary cache.
 
