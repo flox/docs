@@ -55,9 +55,8 @@ Everything under `man/` is generated from the man page sources in the
   The script requires `pandoc` (e.g. `flox install pandoc`).
 - New pages also need a navigation entry in `docs.json` under the
   "CLI reference" tab. `scripts/check-man-nav.sh` enforces this (it runs
-  as a warning during the sync and as a failing check on PRs that touch
-  `man/` or `docs.json`); pages deliberately left out of the sidebar go
-  in that script's `ALLOWLIST`.
+  as a warning during the sync and as a failing check on every PR); pages
+  deliberately left out of the sidebar go in that script's `ALLOWLIST`.
 
 ## `llms.txt` is generated — do not edit directly
 
@@ -78,9 +77,9 @@ Mintlify serves it from the repo rather than building it.
   ```
 
   The script requires `python3`.
-- `.github/workflows/check-llms-txt.yml` fails PRs where the committed file
-  no longer matches what the generator produces. The daily man-page sync
-  regenerates it too, so bot PRs arrive correct.
+- The `check-llms-txt` job in `.github/workflows/checks.yml` fails PRs where
+  the committed file no longer matches what the generator produces. The
+  daily man-page sync regenerates it too, so bot PRs arrive correct.
 
 ## Changes that depend on an unreleased CLI version
 
