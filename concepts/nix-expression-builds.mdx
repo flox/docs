@@ -15,7 +15,7 @@ A build uses the nixpkgs of the thing you are building.
 
 A Nix expression build uses a revision supplied by the catalog: the latest revision of the default stability, or the one named with [`--stability`](/man/flox-build#options).
 
-A manifest build uses the package set its environment is [locked](/concepts/environments#manifestlock) to, and so do any Nix expression builds it reaches through `${pkg}` references. Building a Nix expression build and a manifest build in the same invocation uses the catalog's revision for the expressions, which matters when the two are expected to link against the same libraries.
+A manifest build uses the package set its environment is [locked](/concepts/environments#manifest-lock) to, and so do any Nix expression builds it reaches through `${pkg}` references. Building a Nix expression build and a manifest build in the same invocation uses the catalog's revision for the expressions, which matters when the two are expected to link against the same libraries.
 
 ## Defining builds
 
