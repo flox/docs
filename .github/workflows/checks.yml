@@ -32,6 +32,9 @@ jobs:
       - name: Check links and anchors
         run: flox activate -- mint broken-links --check-anchors
 
+      - name: Check for iframes from other sites
+        run: ./scripts/check-embeds.sh
+
   # docs.json nav entries are maintained by hand while man/*.mdx is synced
   # from flox/flox, so the two can drift in either direction: a new command's
   # page can ship without a sidebar link, and a page retired upstream can
