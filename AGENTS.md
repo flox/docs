@@ -113,6 +113,16 @@ This is a **public repository**. Keep that in mind when adding or editing conten
 - **No customer or NDA-covered information.** Don't name specific customers or include anything under NDA. The `customer/` section documents generally-available enterprise and self-hosting features — not specific accounts.
 - **Sanitize screenshots and transcripts.** Redact real org handles, emails, and one-time codes (e.g. device-confirmation codes) before adding an image or terminal capture.
 
+## Embedded YouTube videos
+
+Use the `YouTubeVideo` component, never a raw `<iframe>`, so that a page loads YouTube only with the visitor's consent:
+
+```mdx
+import { YouTubeVideo } from "/snippets/youtube-video.jsx"
+
+<YouTubeVideo id="aidi5svDml8" title="What is Flox?" />
+```
+
 <!-- muse-github-setup:security:start -->
 ## Muse CI security
 
