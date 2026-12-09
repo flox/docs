@@ -1,0 +1,96 @@
+name: Checks
+
+# No `paths:` filter, because a filtered-out run never posts `Summary` and a
+# required check that doesn't run leaves the PR waiting on it.
+on:
+  pull_request:
+  merge_group:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # Mintlify builds the site after merge, so an MDX parse error or a broken
+  # link or anchor otherwise reaches flox.dev before anyone sees it. Run the
+  # same Mintlify CLI as local development, from this repo's Flox environment.
+  check-site:
+    runs-on: ubuntu-latest
+    env:
+      # Read by the Mintlify CLI to turn off its usage telemetry.
+      DO_NOT_TRACK: '1'
+    steps:
+      - name: Checkout docs
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+
+      - name: Install Flox
+        uses: flox/install-flox-action@3b80351ae97bbe063f264dc88fbd505507054963 # v2.5.3
+
+      - name: Validate the site build
+        run: flox activate -- mint validate
+
+      - name: Check links and anchors
+        run: flox activate -- mint broken-links --check-anchors
+
+  # docs.json nav entries are maintained by hand while man/*.mdx is synced
+  # from flox/flox, so the two can drift in either direction: a new command's
+  # page can ship without a sidebar link, and a page retired upstream can
+  # leave a nav entry that 404s. Fail PRs that introduce either mismatch.
+  check-man-nav:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout docs
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+
+      - name: Check nav coverage
+        run: ./scripts/check-man-nav.sh
+
+  # llms.txt is generated from the docs.json nav by scripts/generate-llms-txt.sh
+  # and committed, because Mintlify serves it from the repo rather than
+  # building it. Fail PRs where the committed file no longer matches what the
+  # generator produces — otherwise adding a page silently leaves it out of the
+  # index.
+  check-llms-txt:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout docs
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+
+      - name: Regenerate llms.txt
+        run: ./scripts/generate-llms-txt.sh
+
+      # Stage before diffing, and diff the index. A PR that DELETES llms.txt
+      # would otherwise pass: the step above recreates the file as untracked,
+      # and `git diff` cannot see untracked files, so the drift comes back
+      # empty and the one outcome this check exists to prevent — handing
+      # /docs/llms.txt back to Mintlify's generated version — merges green.
+      - name: Check for drift
+        run: |
+          git add llms.txt
+          if ! git diff --cached --exit-code --stat llms.txt; then
+            echo "::error::llms.txt is out of date. Run ./scripts/generate-llms-txt.sh and commit the result."
+            git diff --cached llms.txt
+            exit 1
+          fi
+
+  # The one check the "Main" ruleset requires, so adding, renaming or removing a
+  # job above never needs a ruleset change. List every job above under `needs`,
+  # since a job left out runs without gating the merge. Every needed job must
+  # succeed. `always()` keeps this job running when a needed job fails, is
+  # cancelled or is skipped; without it this job would be skipped too, and
+  # GitHub counts a skipped required check as passing.
+  summary:
+    name: Summary
+    if: always()
+    needs:
+      - check-site
+      - check-man-nav
+      - check-llms-txt
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check required jobs
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          jq -r 'to_entries[] | "\(.key): \(.value.result)"' <<<"$NEEDS"
+          jq -e 'all(.[]; .result == "success")' <<<"$NEEDS" >/dev/null

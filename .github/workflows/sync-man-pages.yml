@@ -32,8 +32,8 @@ jobs:
 
       # llms.txt takes each man page's description from its `## NAME` line, so
       # a reworded NAME upstream puts the committed file out of date. Regenerate
-      # here rather than let check-llms-txt.yml fail this PR: the job that
-      # causes the drift is the one that can fix it without a human.
+      # here rather than let the `check-llms-txt` check fail this PR, since the
+      # job that causes the drift is the one that can fix it without a human.
       # Deliberately outside `flox activate` — this environment ships node,
       # vale and pandoc, and the generator needs python3 from the runner.
       - name: Regenerate llms.txt

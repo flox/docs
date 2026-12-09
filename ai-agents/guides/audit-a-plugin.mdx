@@ -8,14 +8,10 @@ A plugin's skills are instructions your agent follows.
 Before you install one, you can scan it for prompt injection, credential access, and other risky patterns.
 `flox agent audit` runs NVIDIA [SkillSpector](https://github.com/nvidia/skillspector) over each skill and the rest of what the plugin carries, and scores it from 0 to 100, where higher is better.
 
-## Install the scanner
+## Before you start
 
-The audit needs the `skillspector` program and network access to `api.osv.dev`, which it uses for live vulnerability data.
-Install SkillSpector into your environment:
-
-```bash
-flox install agent-stacks/skillspector
-```
+The `flox/flox-agent` package includes SkillSpector, so you don't need to install anything else.
+The audit needs network access to `api.osv.dev`, which it uses for live vulnerability data.
 
 ## Audit a package before installing it
 

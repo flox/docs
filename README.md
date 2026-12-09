@@ -40,7 +40,7 @@ npm i -g mint
 ### Useful commands
 
 - `mint dev` — preview the docs locally
-- `mint broken-links` — check for broken links across all pages
+- `mint broken-links --check-anchors` — check for broken links and anchors across all pages
 - `vale <file>` — lint an `.mdx` file against the project's prose style rules
 
 ## Repository layout

@@ -41,7 +41,7 @@ on-activate = '''
 
   echo ""
   echo "  mint dev            Preview docs locally at http://localhost:3000"
-  echo "  mint broken-links   Check for broken links across all pages"
+  echo "  mint broken-links   Check for broken links (add --check-anchors for headings)"
   echo "  mint update         Update the Mintlify CLI (stays within this environment)"
   echo "  vale <file>         Spell-check an .mdx file against the project's Vale config"
   echo ""

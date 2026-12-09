@@ -178,6 +178,7 @@ Key terms:
 ## CLI reference: Environments
 
 - [flox activate](https://flox.dev/docs/man/flox-activate.md): Activate environments.
+- [flox activate print hook](https://flox.dev/docs/man/flox-activate-print-hook.md): Print the Flox prompt hook without activating an environment.
 - [flox deactivate](https://flox.dev/docs/man/flox-deactivate.md): Deactivate an environment.
 - [flox edit](https://flox.dev/docs/man/flox-edit.md): Edit the declarative environment configuration.
 - [flox delete](https://flox.dev/docs/man/flox-delete.md): Delete an environment.
