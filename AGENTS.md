@@ -91,7 +91,7 @@ command before pushing; `mint` comes from the Flox environment
 
 | Check | Catches | Local command |
 | --- | --- | --- |
-| `check-site` | MDX parse errors, broken links and anchors | `mint validate && mint broken-links --check-anchors` |
+| `check-site` | MDX parse errors, broken links and anchors, iframes from other sites | `mint validate && mint broken-links --check-anchors && ./scripts/check-embeds.sh` |
 | `check-man-nav` | Man pages missing from the `docs.json` nav, or nav entries without a page | `./scripts/check-man-nav.sh` |
 | `check-llms-txt` | A committed `llms.txt` that the generator would change | `./scripts/generate-llms-txt.sh && git diff --exit-code llms.txt` |
 
