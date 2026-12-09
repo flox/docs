@@ -1,0 +1,25 @@
+name: Check embeds
+
+# An iframe from another site loads with the page, so that site receives every
+# visitor's IP address before the visitor has chosen anything in the cookie
+# banner. Fail a PR that adds one.
+
+# No `paths:` filter, so this check can become required: a required check
+# that doesn't run never reports, and the PR cannot merge.
+on:
+  pull_request:
+  merge_group:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-embeds:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout docs
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+
+      - name: Check for iframes from other sites
+        run: ./scripts/check-embeds.sh

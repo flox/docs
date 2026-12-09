@@ -110,7 +110,7 @@ import { YouTubeVideo } from "/snippets/youtube-video.jsx"
 <YouTubeVideo id="aidi5svDml8" title="What is Flox?" />
 ```
 
-A raw `<iframe>` loads YouTube with the page, so Google receives every visitor's IP address before they choose anything in the cookie banner. The component loads the player with the page only for a visitor who has allowed Functional cookies. Everyone else sees a box with the title and a **Play video** button, and nothing is requested from YouTube until they press it.
+A raw `<iframe>` loads YouTube with the page, so Google receives every visitor's IP address before they choose anything in the cookie banner. The component loads the player with the page only for a visitor who has allowed Functional cookies. Everyone else sees a box with the title and a **Play video** button, and nothing is requested from YouTube until they press it. `scripts/check-embeds.sh` runs on every PR and fails when a page contains an `<iframe>` from another site.
 
 Keep JavaScript comments out of any component exported from an `.mdx` file. Mintlify's hosted build moves them above `export`, and the page then fails to parse.
 
