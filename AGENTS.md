@@ -113,6 +113,20 @@ This is a **public repository**. Keep that in mind when adding or editing conten
 - **No customer or NDA-covered information.** Don't name specific customers or include anything under NDA. The `customer/` section documents generally-available enterprise and self-hosting features — not specific accounts.
 - **Sanitize screenshots and transcripts.** Redact real org handles, emails, and one-time codes (e.g. device-confirmation codes) before adding an image or terminal capture.
 
+## Embedded YouTube videos
+
+Embed a YouTube video with the `YouTubeVideo` component, never with a raw `<iframe>`:
+
+```mdx
+import { YouTubeVideo } from "/snippets/youtube-video.jsx"
+
+<YouTubeVideo id="aidi5svDml8" title="What is Flox?" />
+```
+
+A raw `<iframe>` loads YouTube with the page, so Google receives every visitor's IP address before they choose anything in the cookie banner. The component loads the player with the page only for a visitor who has allowed Functional cookies. Everyone else sees a box with the title and a **Play video** button, and nothing is requested from YouTube until they press it. `scripts/check-embeds.sh` runs on every PR and fails when a page contains an `<iframe>` from another site.
+
+Keep JavaScript comments out of any component exported from an `.mdx` file. Mintlify's hosted build moves them above `export`, and the page then fails to parse.
+
 <!-- muse-github-setup:security:start -->
 ## Muse CI security
 
