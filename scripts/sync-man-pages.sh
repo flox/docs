@@ -43,7 +43,13 @@ sync_man_pages() {
     esac
 
     {
-      printf -- '---\ntitle: "%s"\n---\n\n' "$title"
+      # Meta description: the source's YAML `description:` field, if set
+      desc="$(cd "$src_doc_dir" && pandoc --wrap=none --template <(printf '$description$') "./$name.md" 2>/dev/null || true)"
+      if [ -n "$desc" ]; then
+        printf -- '---\ntitle: "%s"\ndescription: "%s"\n---\n\n' "$title" "${desc//\"/\\\"}"
+      else
+        printf -- '---\ntitle: "%s"\n---\n\n' "$title"
+      fi
       # - include-files.lua expands the shared ./include/*.md snippets
       # - mdx-compat.lua rewrites autolinks and unlabelled code blocks, which
       #   the gfm writer emits in forms MDX cannot parse
