@@ -154,20 +154,16 @@ description: "How to install or upgrade the Flox CLI"
 
   ## Pkg installer
 
-  Download and install the package that matches your machine's architecture.
+  Download and install the package for Apple Silicon Macs.
+  For Intel Macs, see [Intel Macs](#intel-macs).
 
-  1. Download installer for Macs with
+  1. Download the installer
 
       <CardGroup cols={2}>
         <Card title="Apple Silicon" icon="apple" href="https://downloads.flox.dev/by-env/stable/osx/flox-1.21.0.aarch64-darwin.pkg">
           aarch64-darwin
         </Card>
-        <Card title="Intel processors" icon="microchip" href="https://downloads.flox.dev/by-env/stable/osx/flox-1.21.0.x86_64-darwin.pkg">
-          x86_64-darwin
-        </Card>
       </CardGroup>
-
-      Flox CLI 1.21.0 is the last release that supports Intel Macs (x86_64-darwin).
 
   2. Double-click to install the downloaded file
   3. Open a terminal window to continue below
@@ -201,6 +197,17 @@ description: "How to install or upgrade the Flox CLI"
   ```
   brew upgrade flox
   ```
+
+  ## Intel Macs
+
+  Flox CLI 1.21.0 is the last release that supports Intel Macs (x86_64-darwin).
+  To install it, download its installer and double-click the downloaded file.
+
+  <CardGroup cols={2}>
+    <Card title="Intel processors" icon="microchip" href="https://downloads.flox.dev/by-env/stable/osx/flox-1.21.0.x86_64-darwin.pkg">
+      x86_64-darwin
+    </Card>
+  </CardGroup>
   </Tab>
   <Tab title="Debian">
 
