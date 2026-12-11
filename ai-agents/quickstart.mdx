@@ -1,20 +1,30 @@
 ---
 title: "AI agent quickstart"
 sidebarTitle: "Quickstart"
-description: "Install Claude Code and an agent plugin into a Flox environment, then launch the agent with that plugin."
+description: "Build an agent stack you can inspect, run in more than one AI coding agent, and reproduce in any project."
 ---
 
-In this guide you create an environment holding Claude Code and the `frontend-design` plugin, check what the agent will get, and launch it.
-You need [Flox installed](/install-flox/install), a free FloxHub account, and a Claude account.
-For the ideas behind it (harnesses, plugins and sandboxes), see [AI coding agents](/ai-agents/overview).
+An AI coding agent is only as good as its setup, and that setup usually lives in your home directory.
+It's hard to see what the agent loads, it differs from one machine to the next, and it only works with one vendor's agent.
 
-This walkthrough starts with the steps on this page, then goes further: it swaps plugins, adds an MCP server, audits a plugin, sandboxes the agent, and activates it in another project with one command.
+An agent stack is a Flox environment that holds the agent, its plugins, and a sandbox as packages.
+That makes the setup:
+
+- **Inspectable.** You can list what the agent gets, audit a plugin before you trust it, and see what the sandbox lets the agent reach.
+- **Vendor-agnostic.** The same plugins load in Claude Code, Pi, and other harnesses, so switching agents doesn't mean starting over.
+- **Reproducible.** Every package is pinned in the lockfile, so the same stack runs in any project and on any machine.
+
+In this guide you build a small stack for front-end work and see all three.
+The video builds the same stack and goes further: it swaps plugins, imports a skill from GitHub, and adds an MCP server.
 
 <Frame>
   <iframe className="w-full aspect-video rounded-xl" src="https://www.youtube-nocookie.com/embed/7i7V3jiNlPo" title="From ad hoc to agent stack: Claude Code and Pi, reproducible with Flox" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
 </Frame>
 
-## Log in and enable the extension
+## Before you begin
+
+You need [Flox installed](/install-flox/install), a free FloxHub account, and a Claude account.
+For the ideas behind agent stacks (harnesses, plugins, and sandboxes), see [AI coding agents](/ai-agents/overview).
 
 Installing packages from the Flox Catalog needs you to be logged in to FloxHub.
 Log in once per machine:
@@ -30,11 +40,10 @@ Turn on beta features once:
 flox config --set features.beta true
 ```
 
-## Create the environment
+## Build the stack
 
 The environment holds everything the agent gets.
-Whatever you install into it is pinned in its lockfile, so anyone who activates the same environment gets the same agent and plugins.
-Make a folder for your project and create an environment in it:
+Make a folder for the stack and create an environment in it:
 
 ```bash
 mkdir my-agent && cd my-agent && flox init
@@ -50,15 +59,19 @@ flox install agent-stacks/claude-code agent-stacks/agent-plugin-frontend-design 
 - `agent-stacks/agent-plugin-frontend-design` is an agent plugin with a skill for building polished web interfaces.
 - `flox/flox-agent` provides the `flox agent` command.
 
-## See what the agent gets
-
 Activating the environment puts its packages, including `flox agent`, on your `PATH`:
 
 ```bash
 flox activate
 ```
 
-Then list the stack.
+## Inspect the stack
+
+Nothing in the stack is hidden in a dotfile.
+You can see what the agent gets, and check a plugin, before the agent runs.
+
+### See what the agent gets
+
 `flox agent list` reads what is installed and shows what a launch would hand each harness, without starting anything:
 
 ```console
@@ -67,17 +80,46 @@ Agent stack
 1 harness · 1 plugin · 1 skill · 0 MCP servers
 
 Harnesses
- ✔ claude            claude-code 2.1.304 · skills, MCP, hooks
+ ✔ claude            claude-code 2.1.341 · skills, MCP, hooks
 
 Plugins
- ✔ frontend-design   agent-plugin-frontend-design 0.0.0-unstable.2026-10-19.ga0b04d9 · 1 skill
+ ✔ frontend-design   agent-plugin-frontend-design 1.1.1 · 1 skill
 
---long shows each plugin's skills and MCP servers.
+--long shows each plugin's skills, MCP and LSP servers.
 Shows what launch gives each harness; agent-stacks writes nothing to a harness's own config.
 ```
 
 Each row names the package and version it came from.
-Run `flox agent list --long` to see the skills each plugin provides.
+
+### Audit a plugin
+
+A plugin's skills are instructions your agent follows, so read the audit before you trust one.
+`flox agent audit` scans a plugin straight from the catalog, without installing or running it:
+
+```console
+$ flox agent audit agent-stacks/agent-plugin-frontend-design
+frontend-design · agent plugin (spec 1.1.0) · valid
+agent-stacks/agent-plugin-frontend-design → /nix/store/dmhwgmsa…-agent-plugin-frontend-design-1.1.1
+skillspector 2.12.0 · static · osv live 2026-12-11T00:59Z
+
+Checking
+  skills/frontend-design (1 skill)
+Validated only
+  plugin.json
+
+  skills/frontend-design   87  safe  1 finding
+
+  HIGH    AR2  Anti-Refusal Statement  skills/frontend-design/SKILL.md:69
+
+score 87 · safe (worst: skills/frontend-design)
+1 finding: 1 high
+```
+
+The score runs from 0 to 100, and 80 or higher is `safe`.
+The status follows the score, not the worst finding, so a plugin with one HIGH finding can still be `safe`.
+Each finding names the file and line that matched, so you can read what it flagged.
+Run the same command on any plugin before you install it.
+See [Audit an agent plugin](/ai-agents/guides/audit-a-plugin) for how to read the result.
 
 ## Launch the agent
 
@@ -85,18 +127,99 @@ Run `flox agent list --long` to see the skills each plugin provides.
 flox agent launch claude
 ```
 
-`flox agent launch` starts Claude Code with the environment's plugins.
+`flox agent launch` starts Claude Code with the environment's plugins and nothing else.
 It stages them inside the environment, so your own Claude Code settings in your home directory are left as they are.
-Claude Code starts with the `frontend-design` skill loaded.
-Ask it to build a page, and it uses the skill.
+Ask Claude Code to build a page, and it uses the `frontend-design` skill.
 
-To pass flags to Claude Code, put them after `--`:
+### Launch it in a sandbox
+
+A sandbox limits what the agent can reach once it runs.
+It's a package too, so install one:
 
 ```bash
-flox agent launch claude -- --continue
+flox install agent-stacks/agent-sandbox-srt
 ```
 
-## Add or remove plugins
+Then pass `--sandbox` between `launch` and the harness name:
+
+```bash
+flox agent launch --sandbox srt claude
+```
+
+Claude Code starts as usual.
+The sandbox's rules let it write to the project folder, block it from reading `~/.ssh`, and block every host except Claude's API hosts.
+The sandbox is inspectable too.
+Set `AGENT_SANDBOX_SRT_DRY_RUN=1` to print the rules it would apply, without starting the agent:
+
+```bash
+AGENT_SANDBOX_SRT_DRY_RUN=1 flox agent launch --sandbox srt claude
+```
+
+See [Launch an agent in a sandbox](/ai-agents/guides/launch-in-a-sandbox) to allow more hosts or hide more folders.
+
+## Switch agents without starting over
+
+The stack isn't tied to one vendor.
+A harness is a package like any other, so add Pi next to Claude Code:
+
+```bash
+flox install agent-stacks/pi
+```
+
+Pi works with the model provider you choose.
+`flox agent list` now shows two harnesses sharing the same plugin:
+
+```console
+$ flox agent list
+Agent stack
+2 harnesses · 1 plugin · 1 skill · 0 MCP servers
+
+Harnesses
+ ✔ claude            claude-code 2.1.341 · skills, MCP, hooks
+ ✔ pi                pi 1.9.0 · skills only
+
+Plugins
+ ✔ frontend-design   agent-plugin-frontend-design 1.1.1 · 1 skill
+
+--long shows each plugin's skills, MCP and LSP servers.
+Shows what launch gives each harness; agent-stacks writes nothing to a harness's own config.
+```
+
+Harnesses don't all support the same parts of a plugin yet.
+Claude Code gets skills, MCP servers, and hooks, and Pi gets the skills.
+
+Launch Pi the same way:
+
+```bash
+flox agent launch pi
+```
+
+Pi starts with the `frontend-design` skill, and you didn't copy anything into its configuration.
+The first time, type `/login` in Pi to pick a model provider.
+[AI coding agents](/ai-agents/overview#harness-plugins-sandboxes) lists the other harnesses and what each one receives.
+
+## Reproduce the stack anywhere
+
+Everything you installed is pinned in the environment's lockfile: both harnesses, the plugin, and the sandbox.
+Push the environment to FloxHub:
+
+```bash
+flox push
+```
+
+Then start the same stack from any other project, on this machine or another one.
+Replace `<owner>` with your FloxHub handle:
+
+```console
+$ cd ~/another-project
+$ flox activate -r <owner>/my-agent
+$ flox agent launch claude
+```
+
+The agent works in the project you started it from, with the same harness and plugin versions you pushed.
+A teammate who runs the same `flox activate` gets the same stack.
+
+## Change the stack
 
 Plugins are packages, so you manage them with the usual commands.
 Browse the available plugins with [`flox search`](/man/flox-search):
@@ -107,6 +230,7 @@ flox search agent-plugin
 
 Install another one with [`flox install`](/man/flox-install), or remove one with [`flox uninstall`](/man/flox-uninstall).
 The next `flox agent launch` picks up the change.
+Run `flox push` again to send it to FloxHub.
 
 ## If something is missing
 
@@ -118,6 +242,7 @@ flox agent doctor
 
 ## Next steps
 
-- [Launch an agent in a sandbox](/ai-agents/guides/launch-in-a-sandbox)
-- [Audit an agent plugin](/ai-agents/guides/audit-a-plugin) before you install it
+- [Audit an agent plugin](/ai-agents/guides/audit-a-plugin) and gate on its score in CI
+- [Launch an agent in a sandbox](/ai-agents/guides/launch-in-a-sandbox) with your own rules
+- [Package a skill repository](/ai-agents/guides/package-a-skill-repository) that isn't in the catalog yet
 - [`flox agent launch`](/ai-agents/reference/flox-agent-launch) reference

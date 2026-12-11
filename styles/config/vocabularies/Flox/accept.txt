@@ -11,6 +11,7 @@ Imageless
 attrpath
 finalAttrs
 flakeref
+[Ii]nspectable
 installables
 narinfo
 Nix

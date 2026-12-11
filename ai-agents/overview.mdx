@@ -32,7 +32,8 @@ They use the app you already have installed, so there is no package for the app 
 Each plugin is a package named `agent-stacks/agent-plugin-<name>`, built from a pinned commit of its upstream repository.
 An installed plugin lands in the environment under `share/agent-plugins/<name>/`.
 Claude Code receives whole plugins.
-Codex, opencode, pi, and the two desktop apps receive the plugins' skills only.
+Codex receives their skills, MCP servers, and hooks.
+opencode, pi, and the two desktop apps receive the plugins' skills only.
 
 **A sandbox** limits what the agent can reach once it runs: which files it can write, which files it can read, and which hosts it can contact.
 Each sandbox is a package named `agent-stacks/agent-sandbox-<name>`, and you choose one when you launch.

@@ -17,8 +17,8 @@ Prints what the environment gives its agent: the harnesses installed and the age
 It reads the same plugin folder `flox agent launch` reads, `$FLOX_ENV/share/agent-plugins/`, and looks for harnesses in the environment's `bin` folder.
 
 Each harness row says what launch hands it.
-Claude Code receives whole plugins (`skills, MCP, hooks`).
-Codex, opencode, and pi receive `skills only`.
+Claude Code and Codex receive `skills, MCP, hooks`.
+opencode and pi receive `skills only`.
 A harness that would fail launch's own check shows `⚠` and the reason instead of `✔`.
 Agent Deck is not listed, because the Claude Code sessions it starts get their plugins through `flox agent launch claude`.
 
