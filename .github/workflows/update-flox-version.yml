@@ -32,7 +32,11 @@ jobs:
           #   flox-X.Y.Z.   download URLs (pkg, deb, rpm, SHA*SUMS)
           #   Flox X.Y.Z    display text
           #     X.Y.Z       indented output line in flox --version code blocks
+          # Lines that mention x86_64-darwin are skipped: 1.21.0 is the last
+          # release built for Intel Macs, so their pkg link and the note about
+          # it must stay on 1.21.0.
           find . -name "*.mdx" -print0 | xargs -0 sed -i \
+            -e "/x86_64-darwin/b" \
             -e "s|flox-${OLD}\.|flox-${NEW}.|g" \
             -e "s|Flox ${OLD}|Flox ${NEW}|g" \
             -e "s|^  ${OLD}$|  ${NEW}|g"
