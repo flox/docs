@@ -140,6 +140,7 @@
               "concepts/build-coordinates",
               "concepts/secrets-management",
               "concepts/plugins",
+              "concepts/sandboxing",
               "concepts/flox-vs-containers"
             ]
           },
