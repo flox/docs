@@ -28,7 +28,7 @@ rustfmt.pkg-group = "rust-toolchain"
 rust-lib-src.pkg-path = "rustPlatform.rustLibSrc"
 rust-lib-src.pkg-group = "rust-toolchain"
 libiconv.pkg-path = "libiconv"
-libiconv.systems = ["aarch64-darwin", "x86_64-darwin"]
+libiconv.systems = ["aarch64-darwin"]
 
 # rust-analyzer goes in its own group because it's updated
 # on a different cadence from the compiler and doesn't need
@@ -40,7 +40,7 @@ rust-analyzer.pkg-group = "rust-analyzer"
 gcc.pkg-path = "gcc"
 gcc.systems = ["aarch64-linux", "x86_64-linux"]
 clang.pkg-path = "clang"
-clang.systems = ["aarch64-darwin", "x86_64-darwin"]
+clang.systems = ["aarch64-darwin"]
 
 [vars]
 
@@ -49,7 +49,7 @@ clang.systems = ["aarch64-darwin", "x86_64-darwin"]
 [profile]
 
 [options]
-systems = ["aarch64-darwin", "x86_64-darwin", "aarch64-linux", "x86_64-linux"]
+systems = ["aarch64-darwin", "aarch64-linux", "x86_64-linux"]
 ```
 
 The typical Rust developer probably uses [rustup](https://rustup.rs) to manage their
@@ -203,7 +203,7 @@ If you build rust applications on macOS, add the following to the manifest under
 
 ```toml title="manifest.toml"
 libiconv.pkg-path = "libiconv"
-libiconv.systems = ["aarch64-darwin", "x86_64-darwin"]
+libiconv.systems = ["aarch64-darwin"]
 ```
 
 #### Linux builds require GCC
