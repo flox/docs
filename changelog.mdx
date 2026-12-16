@@ -9,6 +9,57 @@ order. Subscribe to the [RSS feed](https://flox.dev/docs/changelog/rss.xml) to f
 
 {/* changelog:insert */}
 
+<Update label="December 16" description="v1.21.1">
+  ## Remove `x86_64-darwin` from your environments
+
+  Flox no longer provides builds for Intel Macs (`x86_64-darwin`), and
+  v1.21.0 is the last release with an Intel build. Flox no longer supports
+  `x86_64-darwin`, and the default systems are now `aarch64-darwin`,
+  `aarch64-linux`, and `x86_64-linux` on every host. Manifests with the
+  four-system list that `flox init` used to write drop `options.systems`
+  automatically with a warning on the next lock, other manifests that name
+  `x86_64-darwin` get an error telling you where to remove it with
+  `flox edit`, and environments with an up-to-date lockfile keep
+  activating unchanged. See
+  [Intel Macs](/install-flox/install#intel-macs).
+
+  ## Learn which package blocks an upgrade
+
+  `flox upgrade` now names the package that keeps a package group from
+  upgrading. It also tells you how to isolate that package. See
+  [isolating packages with tight version constraints](/concepts/package-groups#isolating-packages-with-tight-version-constraints).
+
+  ## See what else an install changes
+
+  `flox install` now lists other packages in the environment that changed
+  because of the install. It marks those that moved to an older catalog
+  revision. See [`flox install`](/man/flox-install).
+
+  ## Also in this release
+
+  - This release fixes the credential exposure described in
+    `GHSA-6vf3-83vr-23p9` for users who routinely interact with multiple
+    FloxHub instances.
+  - Without a terminal, Flox now prints a line when it starts a slow
+    operation, such as building a package from source, so you can tell it
+    from a hang in agent and CI logs.
+  - `flox edit` now suggests alternative packages when a package is not
+    found in the catalog, as `flox install` already does.
+  - Set `nix.cache_home` in Flox configuration to choose where Nix
+    processes started by Flox write their cache.
+  - A failed background upgrade check now waits 24 hours before it runs
+    again, and `flox list --all` shows "Upgrades: not checked" after a
+    failed check.
+  - `flox build` now keeps temporary files in directories private to the
+    current user, so the first build of each manifest package after
+    upgrading produces a new store path.
+
+  See the
+  [v1.21.1 release notes](https://github.com/flox/flox/releases/tag/v1.21.1)
+  for the full list of fixes.
+</Update>
+{/* changelog-id: flox/flox@v1.21.1 */}
+
 <Update label="November 17" description="v1.20.0">
   ## Build against a different catalog source without changing the lock
 
