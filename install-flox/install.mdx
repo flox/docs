@@ -7,9 +7,9 @@ description: "How to install or upgrade the Flox CLI"
   **Verify your download**
 
   You can find the
-  [SHA256 checksums](https://downloads.flox.dev/by-env/stable/flox-1.21.0.SHA256SUMS) and
-  [SHA512 checksums](https://downloads.flox.dev/by-env/stable/flox-1.21.0.SHA512SUMS) for
-  Flox 1.21.0 online.
+  [SHA256 checksums](https://downloads.flox.dev/by-env/stable/flox-1.21.1.SHA256SUMS) and
+  [SHA512 checksums](https://downloads.flox.dev/by-env/stable/flox-1.21.1.SHA512SUMS) for
+  Flox 1.21.1 online.
 </Note>
 <Tabs>
   <Tab title="Install Script">
@@ -48,10 +48,10 @@ description: "How to install or upgrade the Flox CLI"
   ```console
   $ curl -fsSL https://get.flox.dev | sh
   ==> Resolving the latest Flox version (stable channel)...
-  ==> Installing Flox 1.21.0 for x86_64-linux
-  ==> Downloading https://downloads.flox.dev/by-env/stable/deb/flox-1.21.0.x86_64-linux.deb
+  ==> Installing Flox 1.21.1 for x86_64-linux
+  ==> Downloading https://downloads.flox.dev/by-env/stable/deb/flox-1.21.1.x86_64-linux.deb
   ==> The following commands will be run with sudo:
-      sudo apt-get install -y /tmp/flox-install.XXXXXX/flox-1.21.0.x86_64-linux.deb
+      sudo apt-get install -y /tmp/flox-install.XXXXXX/flox-1.21.1.x86_64-linux.deb
   ==> Installing the .deb package with apt
   ...
   ```
@@ -78,7 +78,7 @@ description: "How to install or upgrade the Flox CLI"
 
   ```console
   $ flox --version
-  1.21.0
+  1.21.1
 
   ```
 
@@ -157,7 +157,7 @@ description: "How to install or upgrade the Flox CLI"
   1. Download the installer for Apple Silicon Macs
 
       <CardGroup cols={3}>
-        <Card title="Apple Silicon" icon="apple" horizontal href="https://downloads.flox.dev/by-env/stable/osx/flox-1.21.0.aarch64-darwin.pkg">
+        <Card title="Apple Silicon" icon="apple" horizontal href="https://downloads.flox.dev/by-env/stable/osx/flox-1.21.1.aarch64-darwin.pkg">
           aarch64-darwin
         </Card>
       </CardGroup>
@@ -180,7 +180,7 @@ description: "How to install or upgrade the Flox CLI"
 
   ```console
   $ flox --version
-  1.21.0
+  1.21.1
 
   ```
 
@@ -222,15 +222,15 @@ description: "How to install or upgrade the Flox CLI"
   64-bit Intel/AMD:
 
   ```
-  curl -LO https://downloads.flox.dev/by-env/stable/deb/flox-1.21.0.x86_64-linux.deb
-  sudo apt install ./flox-1.21.0.x86_64-linux.deb
+  curl -LO https://downloads.flox.dev/by-env/stable/deb/flox-1.21.1.x86_64-linux.deb
+  sudo apt install ./flox-1.21.1.x86_64-linux.deb
   ```
 
   64-bit ARM:
 
   ```
-  curl -LO https://downloads.flox.dev/by-env/stable/deb/flox-1.21.0.aarch64-linux.deb
-  sudo apt install ./flox-1.21.0.aarch64-linux.deb
+  curl -LO https://downloads.flox.dev/by-env/stable/deb/flox-1.21.1.aarch64-linux.deb
+  sudo apt install ./flox-1.21.1.aarch64-linux.deb
   ```
 
   <Accordion title="This will replace an existing Nix installation">
@@ -268,7 +268,7 @@ description: "How to install or upgrade the Flox CLI"
 
   ```console
   $ flox --version
-  1.21.0
+  1.21.1
 
   ```
 
@@ -304,15 +304,15 @@ description: "How to install or upgrade the Flox CLI"
       64-bit Intel/AMD:
 
       ```
-      curl -LO https://downloads.flox.dev/by-env/stable/rpm/flox-1.21.0.x86_64-linux.rpm
-      sudo rpm -ivh ./flox-1.21.0.x86_64-linux.rpm
+      curl -LO https://downloads.flox.dev/by-env/stable/rpm/flox-1.21.1.x86_64-linux.rpm
+      sudo rpm -ivh ./flox-1.21.1.x86_64-linux.rpm
       ```
 
       64-bit ARM:
 
       ```
-      curl -LO https://downloads.flox.dev/by-env/stable/rpm/flox-1.21.0.aarch64-linux.rpm
-      sudo rpm -ivh ./flox-1.21.0.aarch64-linux.rpm
+      curl -LO https://downloads.flox.dev/by-env/stable/rpm/flox-1.21.1.aarch64-linux.rpm
+      sudo rpm -ivh ./flox-1.21.1.aarch64-linux.rpm
       ```
 
   <Accordion title="This will replace an existing Nix installation">
@@ -350,7 +350,7 @@ description: "How to install or upgrade the Flox CLI"
 
   ```console
   $ flox --version
-  1.21.0
+  1.21.1
 
   ```
 
@@ -615,7 +615,7 @@ description: "How to install or upgrade the Flox CLI"
 
   ```console
   $ flox --version
-  1.21.0
+  1.21.1
 
   ```
 
@@ -665,7 +665,7 @@ description: "How to install or upgrade the Flox CLI"
 
   ```console
   $ flox --version
-  1.21.0
+  1.21.1
 
   ```
 
@@ -717,15 +717,15 @@ description: "How to install or upgrade the Flox CLI"
     64-bit Intel/AMD:
 
     ```
-    curl -LO https://downloads.flox.dev/by-env/stable/deb/flox-1.21.0.x86_64-linux.deb
-    sudo dpkg -i ./flox-1.21.0.x86_64-linux.deb
+    curl -LO https://downloads.flox.dev/by-env/stable/deb/flox-1.21.1.x86_64-linux.deb
+    sudo dpkg -i ./flox-1.21.1.x86_64-linux.deb
     ```
 
     64-bit ARM:
 
     ```
-    curl -LO https://downloads.flox.dev/by-env/stable/deb/flox-1.21.0.aarch64-linux.deb
-    sudo dpkg -i ./flox-1.21.0.aarch64-linux.deb
+    curl -LO https://downloads.flox.dev/by-env/stable/deb/flox-1.21.1.aarch64-linux.deb
+    sudo dpkg -i ./flox-1.21.1.aarch64-linux.deb
     ```
   </Accordion>
   <Accordion title="Debian">
@@ -743,15 +743,15 @@ description: "How to install or upgrade the Flox CLI"
     64-bit Intel/AMD:
 
     ```
-    curl -LO https://downloads.flox.dev/by-env/stable/deb/flox-1.21.0.x86_64-linux.deb
-    sudo dpkg -i ./flox-1.21.0.x86_64-linux.deb
+    curl -LO https://downloads.flox.dev/by-env/stable/deb/flox-1.21.1.x86_64-linux.deb
+    sudo dpkg -i ./flox-1.21.1.x86_64-linux.deb
     ```
 
     64-bit ARM:
 
     ```
-    curl -LO https://downloads.flox.dev/by-env/stable/deb/flox-1.21.0.aarch64-linux.deb
-    sudo dpkg -i ./flox-1.21.0.aarch64-linux.deb
+    curl -LO https://downloads.flox.dev/by-env/stable/deb/flox-1.21.1.aarch64-linux.deb
+    sudo dpkg -i ./flox-1.21.1.aarch64-linux.deb
     ```
   </Accordion>
   <Accordion title="OracleLinux_8_5">
@@ -769,15 +769,15 @@ description: "How to install or upgrade the Flox CLI"
     64-bit Intel/AMD:
 
     ```
-    curl -LO https://downloads.flox.dev/by-env/stable/rpm/flox-1.21.0.x86_64-linux.rpm
-    sudo rpm -ivh ./flox-1.21.0.x86_64-linux.rpm
+    curl -LO https://downloads.flox.dev/by-env/stable/rpm/flox-1.21.1.x86_64-linux.rpm
+    sudo rpm -ivh ./flox-1.21.1.x86_64-linux.rpm
     ```
 
     64-bit ARM:
 
     ```
-    curl -LO https://downloads.flox.dev/by-env/stable/rpm/flox-1.21.0.aarch64-linux.rpm
-    sudo rpm -ivh ./flox-1.21.0.aarch64-linux.rpm
+    curl -LO https://downloads.flox.dev/by-env/stable/rpm/flox-1.21.1.aarch64-linux.rpm
+    sudo rpm -ivh ./flox-1.21.1.aarch64-linux.rpm
     ```
   </Accordion>
   <Info>
@@ -823,7 +823,7 @@ description: "How to install or upgrade the Flox CLI"
 
   ```console
   $ flox --version
-  1.21.0
+  1.21.1
 
   ```
 
