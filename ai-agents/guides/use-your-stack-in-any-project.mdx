@@ -1,0 +1,146 @@
+---
+title: "Use your stack in any project"
+sidebarTitle: "Use in any project"
+description: "Start your agent stack from your project's folder, so the agent works on your code: put the stack in the project's environment, activate it from any folder, or keep it in your default environment."
+---
+
+[Onboard an existing agent](/ai-agents/guides/onboard-your-setup) builds a stack in a folder of its own, `my-agent`.
+Launched there, Claude Code works in `my-agent`, not in your code.
+This guide starts the stack from your project's folder instead, the way you run `claude` today.
+
+There are three ways to do it:
+
+| Way | Good for |
+| --- | -------- |
+| Put the stack in the project's environment | A team that shares the repository |
+| Activate your stack from any project | Your own stack, in many projects |
+| Put the stack in your default environment | Your own stack, in every terminal |
+
+## Put the stack in the project's environment
+
+In your project's folder, install the harness, the extension, and the plugins into the project's environment.
+Run `flox init` first if the project has no environment yet.
+
+```bash
+flox install agent-stacks/claude-code flox/flox-agent agent-stacks/agent-plugin-frontend-design
+```
+
+Commit the `.flox` folder.
+Everyone who works in the repository then starts the same agent, with the same plugins:
+
+```console
+$ flox activate
+$ flox agent launch claude
+```
+
+The plugins are pinned in the project's lockfile, next to the rest of its toolchain.
+Claude Code runs inside the activation, so the commands it runs use the project's packages.
+Each person turns on beta features once to run `flox agent`, as in [Onboard an existing agent](/ai-agents/guides/onboard-your-setup#log-in-and-enable-the-extension).
+
+## Activate your stack from any project
+
+Keep the stack in its own folder, such as `~/my-agent`.
+From your project's folder, activate the stack with `-d` and launch:
+
+```bash
+flox activate -d ~/my-agent -- flox agent launch claude
+```
+
+Claude Code starts in your project's folder, with the stack's plugins.
+When you quit it, you are back in your own shell.
+
+To launch more than once, activate the stack once per terminal, then launch as often as you like:
+
+```console
+$ flox activate -d ~/my-agent
+$ flox agent launch claude
+```
+
+If you pushed the stack to FloxHub with [`flox push`](/man/flox-push), use its name in place of its folder.
+This works on any computer logged in to FloxHub:
+
+```console
+$ flox activate -r <owner>/my-agent -- flox agent launch claude
+```
+
+## Put the stack in your default environment
+
+If your shell activates your [default environment](/tutorials/default-environment) in every terminal, install the stack there:
+
+```bash
+flox install -D agent-stacks/claude-code flox/flox-agent agent-stacks/agent-plugin-frontend-design
+```
+
+Then run `flox agent launch claude` in any folder.
+In a terminal that didn't activate it at startup, run `flox activate -D` first.
+
+## Good to know
+
+### Only the last environment you activate brings plugins
+
+`flox agent launch` reads the plugins of the environment you activated last.
+If your project's environment is active and you activate `~/my-agent` inside it, Claude Code gets the plugins of `my-agent` and none of the project's.
+The other way round, it gets only the project's.
+
+In a project only you work in, you can include your stack in the project's environment instead.
+Open the manifest with [`flox edit`](/man/flox-edit), and add your stack to its `[include]` section as a path from the project's folder:
+
+```toml
+[include]
+environments = [{ dir = "../my-agent" }]
+```
+
+For a stack on FloxHub, use `{ remote = "<owner>/my-agent" }`.
+Launch then reads the plugins of both.
+Don't commit this include to a shared repository: it points at your own stack, which your teammates don't have.
+
+### Where launch keeps its files
+
+Each launch stages the plugins in the activated environment's cache, `$FLOX_ENV_CACHE/agent-stacks`.
+With `-d ~/my-agent`, that is `~/my-agent/.flox/cache/agent-stacks`.
+With `-r`, it is in Flox's own cache folder.
+Launch writes nothing to your project's folder.
+In a project's own environment, the files go in its `.flox/cache`, which Git ignores.
+
+### Your own Claude Code setup still loads
+
+Launch adds the stack's plugins to Claude Code, and leaves yours in place.
+Plugins and skills you installed in `~/.claude` load next to the stack's.
+When one of yours has the same name as one the stack carries, launch hides your copy for that session and prints a `note:` line about it.
+Set `AGENT_STACKS_SHADOW=off` to keep both.
+
+Launch sets `CLAUDE_CODE_PLUGIN_DIRS` to the stack's plugins, and replaces any value you set yourself.
+To load a plugin folder of your own as well, pass it to Claude Code:
+
+```console
+$ flox agent launch claude -- --plugin-dir=<path>
+```
+
+### Plain `claude` starts without the plugins
+
+Only `flox agent launch` hands Claude Code the stack's plugins.
+Running `claude` in the activated environment starts the same Claude Code without them.
+
+### Other Claude apps
+
+The Claude desktop app, claude.ai, and an IDE extension's own Claude panel don't go through `flox agent launch`, so they don't get the stack's plugins.
+To use the stack with your IDE, run the launch in a terminal inside the IDE.
+If Claude Code doesn't connect to the IDE on its own, type `/ide`.
+
+### Update Claude Code
+
+Claude Code is pinned in the lockfile like any other package.
+The package turns off Claude Code's automatic updates, and `claude update` is refused in a launch.
+You get a new version when you upgrade the stack:
+
+```bash
+flox upgrade claude-code
+```
+
+Run it in the stack's folder, or add `-d ~/my-agent` or `-D` to point at the stack.
+
+## Related
+
+- [Onboard an existing agent](/ai-agents/guides/onboard-your-setup)
+- [`flox agent launch`](/ai-agents/reference/flox-agent-launch) reference
+- [Composing environments](/concepts/composition)
