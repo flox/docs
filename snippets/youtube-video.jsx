@@ -1,6 +1,7 @@
-export const YouTubeVideo = ({ id, title }) => {
+export const YouTubeVideo = ({ id, title, poster }) => {
   const [allowed, setAllowed] = useState(false)
   const [pressed, setPressed] = useState(false)
+  const [posterUrl, setPosterUrl] = useState(null)
   const playerRef = useRef(null)
   const noteId = `flox-video-note-${id}`
   useEffect(() => {
@@ -16,6 +17,18 @@ export const YouTubeVideo = ({ id, title }) => {
       mounted = false
     }
   }, [])
+  useEffect(() => {
+    if (!poster) return
+    const underDocs = /^\/docs(\/|$)/.test(window.location.pathname)
+    const rootRelative = poster.startsWith('/') && !poster.startsWith('//')
+    const src = underDocs && rootRelative ? `/docs${poster}` : poster
+    const image = new window.Image()
+    image.onload = () => setPosterUrl(src)
+    image.src = src
+    return () => {
+      image.onload = null
+    }
+  }, [poster])
   useEffect(() => {
     if (pressed) playerRef.current?.focus()
   }, [pressed])
@@ -36,17 +49,20 @@ export const YouTubeVideo = ({ id, title }) => {
         ) : (
           <button
             type="button"
-            className="flox-video-preview"
+            className={posterUrl ? 'flox-video-preview flox-video-preview-poster' : 'flox-video-preview'}
+            style={posterUrl ? { backgroundImage: `url(${JSON.stringify(posterUrl)})` } : undefined}
             aria-label={`Play video: ${title}`}
             aria-describedby={noteId}
             onClick={() => setPressed(true)}
           >
-            <span className="flox-video-title" aria-hidden="true">
-              {title}
-            </span>
-            <span className="flox-video-label" aria-hidden="true">
+            {!posterUrl && (
+              <span className="flox-video-title" aria-hidden="true">
+                {title}
+              </span>
+            )}
+            <span className={posterUrl ? 'flox-video-disc' : 'flox-video-label'} aria-hidden="true">
               <span className="flox-video-icon" />
-              Play video
+              {!posterUrl && 'Play video'}
             </span>
           </button>
         )}
