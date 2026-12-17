@@ -1,6 +1,7 @@
 /* The YouTube videos embedded with snippets/youtube-video.jsx. For a visitor
-   who has not allowed Functional cookies, each is a box with the title and a
-   button, and nothing is requested from YouTube until the visitor presses it. */
+   who has not allowed Functional cookies, each is a box with a play button and
+   either the title or a poster image from this repository. Nothing is
+   requested from YouTube until the visitor presses the button. */
 
 .flox-video {
   display: flex;
@@ -44,6 +45,13 @@
 .flox-video-preview:focus-visible {
   outline: 3px solid #fff;
   outline-offset: -6px;
+  box-shadow: inset 0 0 0 7px rgb(0 0 0 / 0.6);
+}
+
+.flox-video-preview-poster {
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
 }
 
 .flox-video-title {
@@ -81,6 +89,26 @@
   border-left: 13px solid #1b1b1b;
 }
 
+.flox-video-disc {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.55);
+  backdrop-filter: blur(4px);
+  transition: background 0.2s ease-out;
+}
+
+.flox-video-preview:hover .flox-video-disc {
+  background: rgb(0 0 0 / 0.75);
+}
+
+.flox-video-disc .flox-video-icon {
+  margin-left: 4px;
+  border-left-color: #fff;
+}
+
 .flox-video-note {
   margin: 0;
   font-size: 0.8125rem;
@@ -89,7 +117,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .flox-video-label {
+  .flox-video-label,
+  .flox-video-disc {
     transition: none;
   }
 }
