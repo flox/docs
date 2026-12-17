@@ -16,12 +16,9 @@
     "dark": "#6F2BFF"
   },
   "fonts": {
-    "heading": {
-      "family": "Geist"
-    },
-    "body": {
-      "family": "Geist"
-    }
+    "family": "Geist",
+    "source": "/fonts/Geist-Variable.woff2",
+    "format": "woff2"
   },
   "favicon": "/favicon.ico",
   "contextual": {
