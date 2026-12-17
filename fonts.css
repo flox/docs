@@ -1,0 +1,29 @@
+/* Geist is served from this repository rather than loaded from Google Fonts,
+   so that visitors' browsers do not send their IP addresses to Google. */
+
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/docs/fonts/Geist-Variable.woff2") format("woff2"),
+    url("/fonts/Geist-Variable.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/docs/fonts/Geist-Variable.woff2") format("woff2"),
+    url("/fonts/Geist-Variable.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Geist";
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/docs/fonts/Geist-Italic-Variable.woff2") format("woff2"),
+    url("/fonts/Geist-Italic-Variable.woff2") format("woff2");
+}
