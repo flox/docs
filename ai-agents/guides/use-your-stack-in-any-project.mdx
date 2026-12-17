@@ -57,7 +57,7 @@ $ flox agent launch claude
 ```
 
 If your stack is on FloxHub, use its name in place of its folder.
-It works on any computer logged in to FloxHub, with no copy of the stack on disk:
+It works on any computer logged in to FloxHub, with no folder to keep in step:
 
 ```console
 $ flox activate -r <owner>/my-agent -- flox agent launch claude
@@ -121,25 +121,27 @@ $ flox agent launch claude -- --plugin-dir=<path>
 ### Plain `claude` starts without the plugins
 
 Only `flox agent launch` hands Claude Code the stack's plugins.
-Running `claude` in the activated environment starts the same Claude Code without them.
+Running `claude` in the activated environment starts the same Claude Code without them, unless the environment includes `flox/claude`, which adds a `claude` command that runs `flox agent launch claude` for you.
 
 ### Other Claude apps
 
-The Claude desktop app, claude.ai, and an IDE extension's own Claude panel don't go through `flox agent launch`, so they don't get the stack's plugins.
+Opened as usual, the Claude desktop app, claude.ai, and an IDE extension's own Claude panel don't go through `flox agent launch`, so they don't get the stack's plugins.
+To open the desktop app through a launch, run `flox agent launch claude-code-desktop`.
 To use the stack with your IDE, run the launch in a terminal inside the IDE.
 If Claude Code doesn't connect to the IDE on its own, type `/ide`.
 
 ### Update Claude Code
 
 Claude Code is pinned in the lockfile like any other package.
-The package turns off Claude Code's automatic updates, and `claude update` is refused in a launch.
+Launch turns off Claude Code's automatic updates, and `claude update` is refused in a launch.
 You get a new version when you upgrade the stack:
 
 ```bash
 flox upgrade claude-code
 ```
 
-Run it in the stack's folder, or add `-d ~/my-agent` or `-D` to point at the stack.
+Run it in the stack's folder, or point at the stack with `-d ~/my-agent`, `-D`, or `-r <owner>/my-agent`.
+For a stack on FloxHub, run [`flox push`](/man/flox-push) afterwards to share the new version.
 
 ## Related
 
