@@ -56,8 +56,8 @@ $ flox activate -d ~/my-agent
 $ flox agent launch claude
 ```
 
-If you pushed the stack to FloxHub with [`flox push`](/man/flox-push), use its name in place of its folder.
-This works on any computer logged in to FloxHub:
+If your stack is on FloxHub, use its name in place of its folder.
+It works on any computer logged in to FloxHub, with no copy of the stack on disk:
 
 ```console
 $ flox activate -r <owner>/my-agent -- flox agent launch claude
@@ -94,13 +94,12 @@ For a stack on FloxHub, use `{ remote = "<owner>/my-agent" }`.
 Launch then reads the plugins of both.
 Don't commit this include to a shared repository: it points at your own stack, which your teammates don't have.
 
-### Where launch keeps its files
+### Launch writes nothing to your project's folder
 
-Each launch stages the plugins in the activated environment's cache, `$FLOX_ENV_CACHE/agent-stacks`.
+Launch stages the plugins in the cache of the environment you activated, `$FLOX_ENV_CACHE/agent-stacks`.
 With `-d ~/my-agent`, that is `~/my-agent/.flox/cache/agent-stacks`.
-With `-r`, it is in Flox's own cache folder.
-Launch writes nothing to your project's folder.
-In a project's own environment, the files go in its `.flox/cache`, which Git ignores.
+With `-r` or `-D`, it is that environment's own cache, not a `.flox` folder in your project.
+In a project's own environment, it is the project's `.flox/cache`, which Git ignores.
 
 ### Your own Claude Code setup still loads
 
@@ -109,7 +108,10 @@ Plugins and skills you installed in `~/.claude` load next to the stack's.
 When one of yours has the same name as one the stack carries, launch hides your copy for that session and prints a `note:` line about it.
 Set `AGENT_STACKS_SHADOW=off` to keep both.
 
-Launch sets `CLAUDE_CODE_PLUGIN_DIRS` to the stack's plugins, and replaces any value you set yourself.
+If your `~/.claude/settings.json` sets `CLAUDE_CODE_PLUGIN_DIRS` in its `env`, the stack's plugins still load.
+Launch warns that a `claude` you start from inside the session doesn't get them.
+
+Launch sets `CLAUDE_CODE_PLUGIN_DIRS` itself, so a value from your shell doesn't carry into the session.
 To load a plugin folder of your own as well, pass it to Claude Code:
 
 ```console
