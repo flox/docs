@@ -46,6 +46,36 @@ flox install agent-stacks/claude-code agent-stacks/agent-plugin-frontend-design 
 - `agent-stacks/agent-plugin-frontend-design` is an agent plugin with a skill for building polished web interfaces.
 - `flox/flox-agent` provides the `flox agent` command.
 
+## Make `claude` start the stack
+
+Include the `flox/claude` environment, so that `claude` starts Claude Code with the environment's plugins.
+Open the manifest:
+
+```bash
+flox edit
+```
+
+Find the `[include]` section, and make it read:
+
+```toml
+[include]
+environments = [{ remote = "flox/claude" }]
+```
+
+Save and close the file.
+`flox/claude` adds a `claude` command that runs `flox agent launch claude` for you.
+It lists `claude-code` and `flox-agent` too, but your own entries for them win, so your lockfile still decides their versions.
+Flox says so when you save:
+
+```text
+ℹ The following manifest fields were overridden during merging:
+- This environment set:
+  - install.claude-code
+  - install.flox-agent
+```
+
+To get later changes to `flox/claude`, run [`flox include upgrade`](/man/flox-include-upgrade).
+
 ## See what the agent gets
 
 Activating the environment puts its packages, including `flox agent`, on your `PATH`:
@@ -78,19 +108,24 @@ Run `flox agent list --long` to see the skills each plugin provides.
 ## Launch the agent
 
 ```bash
-flox agent launch claude
+claude
 ```
 
-`flox agent launch` starts Claude Code with the environment's plugins.
-It stages them inside the environment, so your own Claude Code settings in your home directory are left as they are.
+`claude` runs `flox agent launch claude`, which starts Claude Code with the environment's plugins.
+Launch stages them inside the environment, so your own Claude Code settings in your home directory are left as they are.
 Claude Code starts with the `frontend-design` skill loaded.
 Ask it to build a page, and it uses the skill.
 
-To pass flags to Claude Code, put them after `--`:
+Flags go to Claude Code as usual.
+For example, `claude --continue` runs `flox agent launch claude -- --continue`:
 
 ```bash
-flox agent launch claude -- --continue
+claude --continue
 ```
+
+`claude` starts the stack only inside the activated environment.
+Outside it, `claude` is whatever Claude Code you had before.
+Other harnesses have no command like this: start them with `flox agent launch`, such as `flox agent launch codex` once `agent-stacks/codex` is installed.
 
 Claude Code works in the folder you launch it from, here `my-agent`.
 To start the stack from your project's folder instead, see [Use your stack in any project](/ai-agents/guides/use-your-stack-in-any-project).
@@ -105,7 +140,7 @@ flox search agent-plugin
 ```
 
 Install another one with [`flox install`](/man/flox-install), or remove one with [`flox uninstall`](/man/flox-uninstall).
-The next `flox agent launch` picks up the change.
+The next `claude` picks up the change.
 
 ## If something is missing
 
