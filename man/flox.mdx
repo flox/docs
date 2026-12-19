@@ -1,5 +1,6 @@
 ---
 title: "flox"
+description: "Flox is a virtual environment and package manager in one. Build environments that layer dependencies and stay portable across the software lifecycle."
 ---
 
 ## NAME
@@ -50,13 +51,18 @@ Print `flox` version.
 
 ## COMMANDS
 
-Flox commands are grouped into categories pertaining to local
-development, sharing environments, and administration.
-
-### Local Development Commands
+### Manage environments
 
 `init`  
 Create an environment in the current directory.
+
+`envs`  
+Show active and available environments.
+
+`delete`  
+Delete an environment.
+
+### Use environments
 
 `activate`  
 Enter the environment, run `flox deactivate` to leave.
@@ -68,7 +74,12 @@ Enter a development shell for a Nix expression build.
 Deactivate the current environment.
 
 `run`  
-Run a command from a Flox Catalog package without installing it.
+Run a command from a Flox Catalog package.
+
+`services`  
+Manage services in an environment.
+
+### Discover packages
 
 `search`  
 Search for system or library packages to install.
@@ -76,22 +87,36 @@ Search for system or library packages to install.
 `show`  
 Show details about a single package.
 
+### Modify environments
+
 `install`, `i`  
 Install packages into an environment.
-
-`uninstall`  
-Uninstall installed packages from an environment.
-
-`edit`  
-Edit the declarative environment configuration file.
 
 `list`, `l`  
 List packages installed in an environment.
 
-`delete`  
-Delete an environment.
+`edit`  
+Edit declarative environment configuration file.
 
-### Sharing Commands
+`include`  
+Compose environments together.
+
+`upgrade`  
+Upgrade packages in an environment.
+
+`uninstall`  
+Uninstall installed packages from an environment.
+
+`generations`  
+Version control for environments pushed to FloxHub.
+
+### Share with others
+
+`build`  
+Build packages for Flox.
+
+`publish`  
+Publish packages for Flox.
 
 `push`  
 Send an environment to FloxHub.
@@ -99,19 +124,19 @@ Send an environment to FloxHub.
 `pull`  
 Pull an environment from FloxHub.
 
-### Additional Commands
+`containerize`  
+Containerize an environment.
 
-`update`  
-Update an environment’s base catalog or update the global base catalog.
+### Administration
 
-`upgrade`  
-Upgrade packages in an environment.
+`auth`  
+FloxHub authentication commands.
 
 `config`  
 View and set configuration options.
 
-`auth`  
-FloxHub authentication commands.
+`gc`  
+Garbage collects any data for deleted environments.
 
 ## ENVIRONMENT VARIABLES
 
@@ -183,16 +208,20 @@ exports it into activated environments. A value you set is left alone.
 
 ## SEE ALSO
 
-[`flox-init`](/man/flox-init),
-[`flox-activate`](/man/flox-activate),
-[`flox-develop`](/man/flox-develop), [`flox-run`](/man/flox-run),
-[`flox-install`](/man/flox-install),
-[`flox-uninstall`](/man/flox-uninstall),
-[`flox-upgrade`](/man/flox-upgrade),
-[`flox-search`](/man/flox-search), [`flox-show`](/man/flox-show),
-[`flox-edit`](/man/flox-edit),
-[`manifest.toml`](/man/manifest.toml),
-[`flox-list`](/man/flox-list), [`flox-auth`](/man/flox-auth),
-[`flox-push`](/man/flox-push), [`flox-pull`](/man/flox-pull),
+[`flox-init`](/man/flox-init), [`flox-envs`](/man/flox-envs),
 [`flox-delete`](/man/flox-delete),
-[`flox-config`](/man/flox-config)
+[`flox-activate`](/man/flox-activate),
+[`flox-develop`](/man/flox-develop),
+[`flox-deactivate`](/man/flox-deactivate),
+[`flox-run`](/man/flox-run), [`flox-search`](/man/flox-search),
+[`flox-show`](/man/flox-show),
+[`flox-install`](/man/flox-install),
+[`flox-list`](/man/flox-list), [`flox-edit`](/man/flox-edit),
+[`flox-upgrade`](/man/flox-upgrade),
+[`flox-uninstall`](/man/flox-uninstall),
+[`flox-build`](/man/flox-build),
+[`flox-publish`](/man/flox-publish),
+[`flox-push`](/man/flox-push), [`flox-pull`](/man/flox-pull),
+[`flox-containerize`](/man/flox-containerize),
+[`flox-auth`](/man/flox-auth), [`flox-config`](/man/flox-config),
+[`flox-gc`](/man/flox-gc), [`manifest.toml`](/man/manifest.toml)

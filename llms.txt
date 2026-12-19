@@ -167,68 +167,68 @@ Key terms:
 
 ## CLI reference: Overview
 
-- [flox](https://flox.dev/docs/man/flox.md): Developer environments you can take with you.
-- [manifest.toml](https://flox.dev/docs/man/manifest.toml.md): Declarative environment configuration format.
+- [flox](https://flox.dev/docs/man/flox.md): Flox is a virtual environment and package manager in one. Build environments that layer dependencies and stay portable across the software lifecycle.
+- [manifest.toml](https://flox.dev/docs/man/manifest.toml.md): manifest.toml is the file that defines a Flox environment: its packages, pkg-groups, variables, hooks, profile scripts, services, builds, and options.
 
 ## CLI reference: Setup
 
-- [flox init](https://flox.dev/docs/man/flox-init.md): Initialize a Flox environment.
-- [flox auth](https://flox.dev/docs/man/flox-auth.md): FloxHub authentication commands.
-- [flox config](https://flox.dev/docs/man/flox-config.md): View and set configuration options.
+- [flox init](https://flox.dev/docs/man/flox-init.md): flox init creates a new Flox environment, in a .flox directory in the current directory or on FloxHub, and suggests packages for languages it detects.
+- [flox auth](https://flox.dev/docs/man/flox-auth.md): flox auth logs you in to FloxHub, logs you out, and shows your login status, so you can push, pull, and share Flox environments with your team.
+- [flox config](https://flox.dev/docs/man/flox-config.md): flox config shows and sets Flox configuration options, read from environment variables, your user config file, and system-wide settings in order.
 
 ## CLI reference: Environments
 
-- [flox activate](https://flox.dev/docs/man/flox-activate.md): Activate environments.
-- [flox activate print hook](https://flox.dev/docs/man/flox-activate-print-hook.md): Print the Flox prompt hook without activating an environment.
-- [flox deactivate](https://flox.dev/docs/man/flox-deactivate.md): Deactivate an environment.
-- [flox edit](https://flox.dev/docs/man/flox-edit.md): Edit the declarative environment configuration.
-- [flox delete](https://flox.dev/docs/man/flox-delete.md): Delete an environment.
-- [flox envs](https://flox.dev/docs/man/flox-envs.md): Show active and available environments.
+- [flox activate](https://flox.dev/docs/man/flox-activate.md): flox activate enters a Flox environment: it puts the environment’s packages on your PATH, sets variables and aliases, runs hooks, and can start services.
+- [flox activate print hook](https://flox.dev/docs/man/flox-activate-print-hook.md): flox activate print-hook prints the shell code for the Flox prompt hook. Add it to your shell startup file to turn on auto-activation of environments.
+- [flox deactivate](https://flox.dev/docs/man/flox-deactivate.md): flox deactivate leaves the active Flox environment in your shell and undoes what activation changed, starting with the most recently activated one.
+- [flox edit](https://flox.dev/docs/man/flox-edit.md): flox edit opens a Flox environment’s manifest in your editor. Your changes are validated by a build and only applied if that build succeeds.
+- [flox delete](https://flox.dev/docs/man/flox-delete.md): flox delete removes a Flox environment and all of its data, in the current directory or another one, and asks you to confirm unless you pass -f.
+- [flox envs](https://flox.dev/docs/man/flox-envs.md): flox envs lists the Flox environments on your machine that Flox has registered. The most recently activated one is listed first and shown in bold.
 
 ## CLI reference: Packages
 
-- [flox search](https://flox.dev/docs/man/flox-search.md): Search for packages.
-- [flox show](https://flox.dev/docs/man/flox-show.md): Show detailed information about a single package.
-- [flox run](https://flox.dev/docs/man/flox-run.md): Run a command from a Flox Catalog package.
-- [flox install](https://flox.dev/docs/man/flox-install.md): Install packages to an environment.
-- [flox uninstall](https://flox.dev/docs/man/flox-uninstall.md): Remove packages from an environment.
-- [flox upgrade](https://flox.dev/docs/man/flox-upgrade.md): Upgrade packages in an environment.
-- [flox list](https://flox.dev/docs/man/flox-list.md): List packages installed in an environment.
+- [flox search](https://flox.dev/docs/man/flox-search.md): flox search searches the Flox Catalog for packages by name and description, with options to return the full result set or structured JSON output.
+- [flox show](https://flox.dev/docs/man/flox-show.md): flox show displays the details of one Flox Catalog package: its description, its outputs and which are installed by default, and every version available.
+- [flox run](https://flox.dev/docs/man/flox-run.md): flox run runs a command from a Flox Catalog package without creating an environment. Built for one-off invocations, with no setup or cleanup needed.
+- [flox install](https://flox.dev/docs/man/flox-install.md): flox install adds packages from the Flox Catalog to a Flox environment. Installs are transactional: a failed build leaves the environment unchanged.
+- [flox uninstall](https://flox.dev/docs/man/flox-uninstall.md): flox uninstall removes packages from a Flox environment. Removal is transactional, so if any requested package is not installed, nothing is removed.
+- [flox upgrade](https://flox.dev/docs/man/flox-upgrade.md): flox upgrade upgrades every package in a Flox environment, or only the packages in the pkg-groups you name, when a newer version or build is available.
+- [flox list](https://flox.dev/docs/man/flox-list.md): flox list shows the packages installed in a Flox environment, with options to show only names, the raw manifest, or details about the environment.
 
 ## CLI reference: Sharing
 
-- [flox push](https://flox.dev/docs/man/flox-push.md): Send environment to FloxHub.
-- [flox pull](https://flox.dev/docs/man/flox-pull.md): Pull environment from FloxHub.
+- [flox push](https://flox.dev/docs/man/flox-push.md): flox push sends a Flox environment to FloxHub to share and manage it centrally, or syncs local changes to an environment already on FloxHub.
+- [flox pull](https://flox.dev/docs/man/flox-pull.md): flox pull gets an environment from FloxHub into a local directory, or fetches the latest changes to a FloxHub environment you have already pulled.
 
 ## CLI reference: Build & Publish
 
-- [flox build](https://flox.dev/docs/man/flox-build.md): Build packages with Flox.
-- [flox build clean](https://flox.dev/docs/man/flox-build-clean.md): Clean the build directory.
-- [flox build import nixpkgs](https://flox.dev/docs/man/flox-build-import-nixpkgs.md): Import package definition from nixpkgs.
-- [flox build update catalogs](https://flox.dev/docs/man/flox-build-update-catalogs.md): Update the project catalog lockfile.
-- [flox containerize](https://flox.dev/docs/man/flox-containerize.md): Export an environment as a container image.
-- [flox develop](https://flox.dev/docs/man/flox-develop.md): Enter a development shell for a Nix expression build.
-- [flox publish](https://flox.dev/docs/man/flox-publish.md): Publish packages for Flox.
+- [flox build](https://flox.dev/docs/man/flox-build.md): flox build builds packages defined in a Flox manifest or in Nix expressions, and writes each result as a link next to the environment for you to use.
+- [flox build clean](https://flox.dev/docs/man/flox-build-clean.md): flox build clean removes the build artifacts for one package, or for every package along with build temporary data, from a Flox environment.
+- [flox build import nixpkgs](https://flox.dev/docs/man/flox-build-import-nixpkgs.md): flox build import-nixpkgs copies a package definition from nixpkgs into your Flox environment, so you can modify the package and build it locally.
+- [flox build update catalogs](https://flox.dev/docs/man/flox-build-update-catalogs.md): flox build update-catalogs locks the catalog packages that your Nix expression builds reference, so every build of a revision uses the same inputs.
+- [flox containerize](https://flox.dev/docs/man/flox-containerize.md): flox containerize exports a Flox environment as a container image and writes it to a file, a container runtime such as Docker or Podman, or a pipe.
+- [flox develop](https://flox.dev/docs/man/flox-develop.md): flox develop opens a shell with the dependencies and build tooling of a Nix expression build, so you can debug or iterate on it without a full build.
+- [flox publish](https://flox.dev/docs/man/flox-publish.md): flox publish clones your Git repository, runs a clean build of a package from your Flox environment, and uploads it to the Flox Catalog for others to install.
 
 ## CLI reference: Services
 
-- [flox services start](https://flox.dev/docs/man/flox-services-start.md): Start services.
-- [flox services stop](https://flox.dev/docs/man/flox-services-stop.md): Stop running services.
-- [flox services restart](https://flox.dev/docs/man/flox-services-restart.md): Restart running services.
-- [flox services status](https://flox.dev/docs/man/flox-services-status.md): Display the status of services.
-- [flox services logs](https://flox.dev/docs/man/flox-services-logs.md): Show logs of services.
+- [flox services start](https://flox.dev/docs/man/flox-services-start.md): flox services start starts the services defined in a Flox environment’s manifest, running them from the most recent build of the environment.
+- [flox services stop](https://flox.dev/docs/man/flox-services-stop.md): flox services stop stops some or all running services in a Flox environment, and warns you about any service that is not running or fails to stop.
+- [flox services restart](https://flox.dev/docs/man/flox-services-restart.md): flox services restart restarts some or all services in a Flox environment. Restarting every service picks up the latest build of the environment.
+- [flox services status](https://flox.dev/docs/man/flox-services-status.md): flox services status shows whether the services in a Flox environment are running, for every service in the environment or only the ones you name.
+- [flox services logs](https://flox.dev/docs/man/flox-services-logs.md): flox services logs shows the logs of services in a Flox environment. Follow them in real time, or print only the most recent lines from one service.
 
 ## CLI reference: Generations
 
-- [flox generations list](https://flox.dev/docs/man/flox-generations-list.md): Show all environment generations that you can switch to.
-- [flox generations history](https://flox.dev/docs/man/flox-generations-history.md): Show the change log for the current environment.
-- [flox generations rollback](https://flox.dev/docs/man/flox-generations-rollback.md): Switch to the previous live generation.
-- [flox generations switch](https://flox.dev/docs/man/flox-generations-switch.md): Switch to the provided generation.
+- [flox generations list](https://flox.dev/docs/man/flox-generations-list.md): flox generations list shows every generation of a FloxHub environment that you can switch to, and marks the generation that is live right now.
+- [flox generations history](https://flox.dev/docs/man/flox-generations-history.md): flox generations history shows the change log of a FloxHub environment: every change made to it and which generation was live at each point in time.
+- [flox generations rollback](https://flox.dev/docs/man/flox-generations-rollback.md): flox generations rollback switches a FloxHub environment back to its previous live generation, restoring that generation’s manifest and lockfile.
+- [flox generations switch](https://flox.dev/docs/man/flox-generations-switch.md): flox generations switch makes any earlier generation of a FloxHub environment live again, restoring that generation’s manifest and lockfile.
 
 ## CLI reference: Other
 
-- [flox gc](https://flox.dev/docs/man/flox-gc.md): Garbage collection.
-- [flox include upgrade](https://flox.dev/docs/man/flox-include-upgrade.md): Upgrade an environment with latest changes to its included environments.
+- [flox gc](https://flox.dev/docs/man/flox-gc.md): flox gc garbage collects data left behind by deleted Flox environments and runs garbage collection on the Nix store to free up disk space.
+- [flox include upgrade](https://flox.dev/docs/man/flox-include-upgrade.md): flox include upgrade fetches the latest changes from the environments that your Flox environment includes, and merges them into your environment.
 
 ## AI agents: Get started
 
