@@ -1,6 +1,12 @@
 /* Geist is served from this repository rather than loaded from Google Fonts,
-   so that visitors' browsers do not send their IP addresses to Google. */
+   so that visitors' browsers do not send their IP addresses to Google. Each
+   rule lists the address under /docs, for flox.dev, before the root address,
+   for previews and `mint dev`. */
 
+/* Mintlify's own Geist rule, generated from docs.json, uses
+   /fonts/Geist-Variable.woff2, which returns 404 on flox.dev. Chrome then
+   falls back only to a rule of the same weight, so without this one regular
+   text would appear in a system font. */
 @font-face {
   font-family: "Geist";
   font-style: normal;
