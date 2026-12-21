@@ -21,11 +21,33 @@
 
 ## Style preferences
 
-- Use active voice and second person ("you")
-- Keep sentences concise — one idea per sentence
+- Use active voice. Address the reader as "you" where a sentence is about
+  them, but don't start sentences with "You" out of habit.
+- Make the thing that changed or acts the subject: "`flox show --all`
+  lists the stabilities…", not "You list the stabilities with
+  `flox show --all`".
+- Use the imperative for steps the reader takes: "Run `flox auth login`",
+  not "You run `flox auth login`".
+- Keep sentences concise — one idea per sentence. Split a sentence instead
+  of chaining clauses with "and", "because", or "but".
+- Say each fact once. Cut filler such as "to ensure full remediation".
 - Use sentence case for headings
 - Bold for UI elements: Click **Settings**
 - Code formatting for file names, commands, paths, and code references
+
+### Changelog entries
+
+`changelog.mdx` entries for flox/flox releases start as drafts from
+`scripts/changelog-draft.py`, whose prompt repeats these rules. Keep the
+two in step. The drafter copies the voice of the last few merged entries,
+so an edit to an entry steers later drafts.
+
+- Open a section with what changed, not "You can": "`flox upgrade` now
+  names the package that blocks an upgrade."
+- For a security release, say what to do, then why: "Upgrade to 1.19.2. It
+  fixes CVE-2026-111497 in…"
+- Keep the release notes' wording when it is already clear to users.
+  Summarize only what is long or internal.
 
 ## Code-block conventions
 
