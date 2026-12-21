@@ -48,7 +48,7 @@ export const YouTubeVideo = ({ id, title, poster }) => {
         ) : (
           <button
             type="button"
-            className={posterUrl ? 'flox-video-preview flox-video-preview-poster' : 'flox-video-preview'}
+            className="flox-video-preview"
             style={posterUrl ? { backgroundImage: `url(${JSON.stringify(posterUrl)})` } : undefined}
             aria-label={`Play video: ${title}`}
             aria-describedby={noteId}

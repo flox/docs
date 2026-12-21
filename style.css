@@ -13,7 +13,6 @@
 .flox-video-frame {
   position: relative;
   width: 100%;
-  max-width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
   border: 1px solid rgb(127 127 127 / 0.35);
@@ -39,6 +38,9 @@
   gap: 20px;
   padding: 24px;
   background: transparent;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
   cursor: pointer;
 }
 
@@ -46,12 +48,6 @@
   outline: 3px solid #fff;
   outline-offset: -6px;
   box-shadow: inset 0 0 0 7px rgb(0 0 0 / 0.6);
-}
-
-.flox-video-preview-poster {
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
 }
 
 .flox-video-title {
