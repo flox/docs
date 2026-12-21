@@ -126,7 +126,7 @@ import { YouTubeVideo } from "/snippets/youtube-video.jsx"
 - `id` is the ID in the video's YouTube address, after `v=` or `youtu.be/`.
 - `title` is the video's title. Screen readers announce it, and the box shows it when there is no poster.
 - `poster` is optional: a 16:9 WebP or JPEG image in `images/`, such as a frame from the video or a copy of its YouTube thumbnail, that shows what the video is, since the box does not draw the title over it. Never load the image from another site, YouTube's image servers included: `scripts/check-embeds.sh` fails a PR that does.
-- If the poster does not load, the box shows the title instead.
+- If the poster does not load, or its path does not start with `/`, the box shows the title instead.
 - The cookie banner appears only on flox.dev, so previews and `mint dev` always show the box. Check the poster there.
 
 <!-- muse-github-setup:security:start -->
