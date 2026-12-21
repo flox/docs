@@ -12,15 +12,14 @@ order. Subscribe to the [RSS feed](https://flox.dev/docs/changelog/rss.xml) to f
 <Update label="December 16" description="v1.21.1">
   ## Remove `x86_64-darwin` from your environments
 
-  Flox no longer provides builds for Intel Macs (`x86_64-darwin`), and
-  v1.21.0 is the last release with an Intel build. Flox no longer supports
-  `x86_64-darwin`, and the default systems are now `aarch64-darwin`,
-  `aarch64-linux`, and `x86_64-linux` on every host. Manifests with the
-  four-system list that `flox init` used to write drop `options.systems`
-  automatically with a warning on the next lock, other manifests that name
-  `x86_64-darwin` get an error telling you where to remove it with
-  `flox edit`, and environments with an up-to-date lockfile keep
-  activating unchanged. See
+  Flox no longer supports Intel Macs (`x86_64-darwin`); v1.21.0 was the
+  last release with an Intel build. The default systems are now
+  `aarch64-darwin`, `aarch64-linux`, and `x86_64-linux` on every host.
+  Manifests with the four-system list that `flox init` used to write drop
+  `options.systems` with a warning on the next lock. Other manifests that
+  name `x86_64-darwin` fail with an error that shows where to remove it
+  with `flox edit`. Environments with an up-to-date lockfile still
+  activate. See
   [Intel Macs](/install-flox/install#intel-macs).
 
   ## Learn which package blocks an upgrade
@@ -37,22 +36,21 @@ order. Subscribe to the [RSS feed](https://flox.dev/docs/changelog/rss.xml) to f
 
   ## Also in this release
 
-  - This release fixes the credential exposure described in
-    `GHSA-6vf3-83vr-23p9` for users who routinely interact with multiple
-    FloxHub instances.
+  - Fixes the credential exposure described in `GHSA-6vf3-83vr-23p9` for
+    users who routinely interact with multiple FloxHub instances.
   - Without a terminal, Flox now prints a line when it starts a slow
-    operation, such as building a package from source, so you can tell it
-    from a hang in agent and CI logs.
+    operation, such as building a package from source. Agent and CI logs
+    no longer look like a hang.
   - `flox edit` now suggests alternative packages when a package is not
     found in the catalog, as `flox install` already does.
   - Set `nix.cache_home` in Flox configuration to choose where Nix
     processes started by Flox write their cache.
   - A failed background upgrade check now waits 24 hours before it runs
-    again, and `flox list --all` shows "Upgrades: not checked" after a
-    failed check.
+    again. `flox list --all` shows "Upgrades: not checked" after a failed
+    check.
   - `flox build` now keeps temporary files in directories private to the
-    current user, so the first build of each manifest package after
-    upgrading produces a new store path.
+    current user. As a result, the first build of each manifest package
+    after upgrading produces a new store path.
 
   See the
   [v1.21.1 release notes](https://github.com/flox/flox/releases/tag/v1.21.1)
@@ -122,28 +120,27 @@ order. Subscribe to the [RSS feed](https://flox.dev/docs/changelog/rss.xml) to f
 <Update label="November 17" description="v1.20.0">
   ## Build against a different catalog source without changing the lock
 
-  You can build a Nix expression build against a different source for one
-  catalog input, such as a local checkout. Pass
-  `flox build --override-input <input> <flakeref>` or
-  `flox develop --override-input <input> <flakeref>` for that build. The
-  committed catalog lock is not changed. See
+  `flox build --override-input <input> <flakeref>` builds a Nix expression
+  against a different source for one catalog input, such as a local
+  checkout. `flox develop` takes the same flag. The committed catalog lock
+  does not change. See
   [overriding a catalog input](/man/flox-build#overriding-a-catalog-input).
 
   ## Turn off telemetry with `DO_NOT_TRACK`
 
-  You can set `DO_NOT_TRACK` to any value other than empty, `0`, or
-  `false` to turn telemetry off. Flox honors it even when
-  `FLOX_DISABLE_METRICS` or `disable_metrics` would leave telemetry on.
+  Setting `DO_NOT_TRACK` to any value other than empty, `0`, or `false`
+  turns telemetry off. It wins over `FLOX_DISABLE_METRICS` and
+  `disable_metrics`.
   See [turn off telemetry](/concepts/data-collection#turn-off-telemetry).
 
   ## Also in this release
 
-  - Upgrading Flox now takes effect in shells that are already open
-    because the `flox activate` hook calls `flox` through its install
-    path, but restart once any shell opened before this release.
-  - You can install packages published to FloxHub catalogs on systems
-    configured with the Flox NixOS, nix-darwin, and home-manager modules
-    because those modules now trust the `floxhub-1` signing key.
+  - Upgrading Flox now takes effect in shells that are already open. The
+    `flox activate` hook calls `flox` through its install path. Restart
+    any shell opened before this release once.
+  - The Flox NixOS, nix-darwin, and home-manager modules now trust the
+    `floxhub-1` signing key. Systems configured with them can install
+    packages published to FloxHub catalogs.
   - Nix expression builds now work when the project path contains spaces
     or other URL-special characters.
   - `flox show` now reports that no builds are available for a known
@@ -171,7 +168,7 @@ order. Subscribe to the [RSS feed](https://flox.dev/docs/changelog/rss.xml) to f
   ## Repair Homebrew upgrades to v1.19.4 on macOS
 
   If you upgraded to 1.19.1 or 1.19.2 on macOS with `brew upgrade`, a
-  plain `brew upgrade flox` to 1.19.4 fails because Homebrew runs the old
+  plain `brew upgrade flox` to 1.19.4 fails. Homebrew runs the old
   uninstall script first. Run
   `curl -fsSL https://github.com/flox/flox/releases/download/v1.19.4/recover-brew-upgrade.sh | sh`
   instead to repair the installation and upgrade to the latest release
@@ -180,19 +177,18 @@ order. Subscribe to the [RSS feed](https://flox.dev/docs/changelog/rss.xml) to f
 
   ## Regenerate v1 catalog locks for Nix expression builds
 
-  If you build with Nix expressions and have a v1 `.flox/catalog.lock`,
-  you regenerate it with `flox build update-catalogs` because version 2 is
-  now required and no automatic migration occurs. Commit the regenerated
-  lockfile with your project. See
+  Nix expression builds now require version 2 of `.flox/catalog.lock`,
+  and Flox does not migrate a v1 lock for you. Regenerate it with
+  `flox build update-catalogs` and commit the result. See
   [`flox build update-catalogs`](/man/flox-build-update-catalogs).
 
   ## Publish only from full clones that track an upstream branch
 
-  You publish only from a checked-out branch that tracks an upstream, has
-  complete history, and contains the advertised upstream tip. Set
-  `fetch-depth: 0` when you use `actions/checkout` in GitHub Actions
-  because shallow checkouts fail. If the remote tip is missing from your
-  clone, `flox publish` stops and asks you to run
+  `flox publish` now runs only from a checked-out branch that tracks an
+  upstream, has complete history, and contains the advertised upstream
+  tip. Shallow checkouts fail, so set `fetch-depth: 0` on
+  `actions/checkout` in GitHub Actions. If the remote tip is missing from
+  your clone, `flox publish` stops and asks you to run
   `git fetch <remote> <branch>` and retry. See
   [`flox publish`](/man/flox-publish#preconditions).
 
@@ -203,13 +199,13 @@ order. Subscribe to the [RSS feed](https://flox.dev/docs/changelog/rss.xml) to f
   - Zsh and tcsh no longer auto-activate an environment for `cd` inside a
     subshell, such as `(cd project && make)`; run one command in another
     environment with `flox activate -d project -- make`.
-  - Zsh and tcsh keep their attachment to an auto-activated environment
-    when a subshell changes directory, which fixes `PID … is not attached`
-    errors and services stopping while you still use the shell.
-  - `flox containerize` honors `[options] cuda-detection`, so GPU
-    workloads no longer silently fall back to CPU in containers.
+  - Zsh and tcsh stay attached to an auto-activated environment when a
+    subshell changes directory. This fixes `PID … is not attached` errors
+    and services stopping while the shell is still in use.
+  - `flox containerize` honors `[options] cuda-detection`. GPU workloads
+    in containers no longer silently fall back to CPU.
   - Container images now contain real `/etc/passwd` and `/etc/group` files
-    instead of symlinks, which fixes startup failures on containerd
+    instead of symlinks. This fixes startup failures on containerd
     2.2.0–2.2.7 and 2.3.0–2.3.4.
 
   See the
@@ -221,9 +217,9 @@ order. Subscribe to the [RSS feed](https://flox.dev/docs/changelog/rss.xml) to f
 <Update label="October 28" description="v1.19.3">
   ## Recover from a failed Homebrew upgrade on macOS
 
-  You can upgrade a Homebrew install of Flox on macOS without failing with
+  `brew upgrade` of Flox on macOS no longer fails with
   `An existing package already provides the following file`. The failure
-  hit the second and later `brew upgrade` and can leave `/nix` unmounted
+  hit the second and later `brew upgrade` and could leave `/nix` unmounted
   after a reboot. If `brew upgrade` already moved you to 1.19.1 or 1.19.2,
   run
   `curl -fsSL https://github.com/flox/flox/releases/download/v1.19.3/recover-brew-upgrade.sh | sh`
@@ -246,13 +242,12 @@ order. Subscribe to the [RSS feed](https://flox.dev/docs/changelog/rss.xml) to f
 <Update label="October 27" description="v1.19.2">
   ## Upgrade to address a Brotli vulnerability
 
-  You should upgrade to 1.19.2 to address CVE-2026-111497 in the Brotli
-  decompression library used by Flox's bundled Nix. The vulnerability
-  could be chained with compromised trusted infrastructure or a MITM
-  attack to serve malicious Brotli-compressed data through a Nix
-  substituter, flake download, or source download and potentially allow
-  arbitrary code execution on your machine. Reboot your system after
-  upgrading to ensure full remediation. See
+  Upgrade to 1.19.2. It fixes CVE-2026-111497 in the Brotli decompression
+  library used by Flox's bundled Nix. Combined with compromised trusted
+  infrastructure or a MITM attack, the vulnerability could serve malicious
+  Brotli-compressed data through a Nix substituter, flake download, or
+  source download. That could allow arbitrary code execution on your
+  machine. Reboot after upgrading. See
   [Upgrade existing Flox installation](/install-flox/install#upgrade-existing-flox-installation).
 
   See the
@@ -264,18 +259,17 @@ order. Subscribe to the [RSS feed](https://flox.dev/docs/changelog/rss.xml) to f
 <Update label="October 22" description="v1.19.1">
   ## Upgrade to distrust compromised certificate authorities
 
-  You should upgrade to 1.19.1 to distrust four compromised certificate
-  roots. On Linux, Flox's bundled CA certificates now distrust three
-  emSign roots and the Comodo AAA Services root. Reboot your system after
-  upgrading to ensure full remediation. See
+  Upgrade to 1.19.1. On Linux, Flox's bundled CA certificates now
+  distrust four compromised roots: three emSign roots and the Comodo AAA
+  Services root. Reboot after upgrading. See
   [Upgrade existing Flox installation](/install-flox/install#upgrade-existing-flox-installation).
 
   ## Set `SSL_CERT_FILE` yourself if your environment needs it
 
-  Flox no longer sets `SSL_CERT_FILE` in activated environments, no longer
-  copies your `SSL_CERT_FILE` into `NIX_SSL_CERT_FILE`, and no longer
-  overrides a `NIX_SSL_CERT_FILE`, `PATH_LOCALE`, or `LOCALE_ARCHIVE` you
-  have set. When neither certificate variable is set, Flox sets
+  Flox no longer sets `SSL_CERT_FILE` in activated environments or copies
+  your `SSL_CERT_FILE` into `NIX_SSL_CERT_FILE`. It also leaves a
+  `NIX_SSL_CERT_FILE`, `PATH_LOCALE`, or `LOCALE_ARCHIVE` you have set
+  alone. When neither certificate variable is set, Flox sets
   `NIX_SSL_CERT_FILE` for Nix-built software only. If your environment or
   a tool in it relied on the `SSL_CERT_FILE` Flox used to export, set it
   yourself in the manifest's `[vars]` section. See
@@ -284,7 +278,7 @@ order. Subscribe to the [RSS feed](https://flox.dev/docs/changelog/rss.xml) to f
   ## Also in this release
 
   - Environments built with Flox 1.19.0 or earlier no longer export an
-    outdated `SSL_CERT_FILE` when activated, and no rebuild is needed.
+    outdated `SSL_CERT_FILE` when activated. No rebuild is needed.
   - Container images built with `flox containerize` now carry the same CA
     bundle at `/etc/ssl/certs` as Flox itself, including distrust of the
     compromised roots.
@@ -303,33 +297,31 @@ order. Subscribe to the [RSS feed](https://flox.dev/docs/changelog/rss.xml) to f
 <Update label="October 20" description="v1.19.0">
   ## Sign in to resolve packages from the Catalog
 
-  Starting October 20, 2026, you need a free FloxHub account to install
-  packages, upgrade them, or otherwise resolve packages from the Flox
-  Catalog, and the Catalog enforces this for every Flox version. Run
-  `flox auth login`, or set `FLOX_FLOXHUB_TOKEN` in CI. You can still
-  search for packages and activate an environment whose lockfile is up to
-  date without signing in. See [Authentication](/concepts/authentication).
+  Starting October 20, 2026, installing, upgrading, or otherwise resolving
+  packages from the Flox Catalog needs a free FloxHub account. The Catalog
+  enforces this for every Flox version. Run `flox auth login`, or set
+  `FLOX_FLOXHUB_TOKEN` in CI. Searching for packages and activating an
+  environment whose lockfile is up to date still work without signing in. See [Authentication](/concepts/authentication).
 
   ## Resolve package groups against a specific stability
 
-  You can resolve package groups against a specific catalog stability. Set
+  Package groups can now resolve against a specific catalog stability. Set
   `pkg-groups.<NAME>.stability` for one group or `options.stability` for
   all groups. This introduces manifest schema version `1.19.0`. See
   [Choosing a stability](/concepts/package-groups#choosing-a-stability).
 
   ## Review environment details without network requests
 
-  You can review generation and sync information, per-package upgrade
-  availability and stability, and an available-upgrades summary with
-  `flox list --all`. The output includes next-step hints and makes no
-  network requests. See [`flox list`](/man/flox-list).
+  `flox list --all` shows generation and sync information, per-package
+  upgrade availability and stability, and a summary of available
+  upgrades. It includes next-step hints and makes no network requests. See [`flox list`](/man/flox-list).
 
   ## Also in this release
 
   - `flox build`, `flox publish`, and `flox develop` list available
-    packages when the named package does not exist, and `flox publish` and
-    `flox develop` prompt you to choose a package when several exist or
-    list them when not running interactively.
+    packages when the named package does not exist. When several exist,
+    `flox publish` and `flox develop` prompt for one, or list them when
+    not running interactively.
   - `flox activate` and `flox run` prompt you to run `flox auth login` or
     log in again when downloading a custom-catalog package requires
     authentication.
@@ -350,9 +342,9 @@ order. Subscribe to the [RSS feed](https://flox.dev/docs/changelog/rss.xml) to f
 <Update label="October 14" description="v1.18.2">
   ## Upgrade to address a Nix privilege escalation
 
-  You should upgrade to 1.18.2 to address the October 2026 Nix and Lix
-  security advisory. The release updates the bundled Nix to 2.31.6, and
-  all releases before 1.18.2 are affected. On multi-user installations,
+  Upgrade to 1.18.2. It addresses the October 2026 Nix and Lix security
+  advisory by updating the bundled Nix to 2.31.6. All releases before
+  1.18.2 are affected. On multi-user installations,
   which are Flox's default, several of the issues can combine into local
   root privilege escalation. See
   [Upgrade existing Flox installation](/install-flox/install#upgrade-existing-flox-installation).
@@ -366,9 +358,9 @@ order. Subscribe to the [RSS feed](https://flox.dev/docs/changelog/rss.xml) to f
 <Update label="October 7" description="v1.18.1">
   ## Deactivate environments in the current shell without errors
 
-  You can deactivate an environment you activated in the current shell
-  without seeing
-  `profile-scripts-deactivate is not expected in this context`, and your
+  Deactivating an environment you activated in the current shell no
+  longer prints
+  `profile-scripts-deactivate is not expected in this context`.
   `profile.deactivate` scripts run again. Activating the same environment
   again in the same shell sources its `[profile]` scripts again. Restart
   your active shell sessions to pick up the new prompt hook. See

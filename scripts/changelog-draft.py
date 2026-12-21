@@ -139,8 +139,19 @@ only affect Flox's own build, CI, or packaging.
   entry keeps only what a user needs to decide to upgrade and to know what
   to do afterward. Skip secondary flags, output formats, and edge cases
   unless a user has to act on them.
-- Second person ("you") and active voice. Present tense. One idea per
-  sentence. Keep it short; the examples show the right density.
+- Active voice, present tense. Keep it short; the examples show the right
+  density.
+- Don't start sentences with "You". Make the command or the change the
+  subject: write "`flox show --all` lists the stabilities that carry each
+  version", not "You list the stabilities with `flox show --all`". Use
+  "you" only where a sentence is about the reader.
+- Use the imperative for steps the reader takes: "Run `flox auth login`",
+  "Regenerate the lock with `flox build update-catalogs`".
+- For a security release, say what to do, then why: "Upgrade to 1.19.2. It
+  fixes ...".
+- One idea per sentence. Split a sentence instead of chaining clauses with
+  "and", "because", or "but". Say each fact once.
+- Keep the release notes' wording when it is already clear to users.
 - Sentence case for headings.
 - Code formatting for commands, flags, manifest fields, file names, paths,
   and config keys: `flox run`, `--reselect`, `.flox/env.json`.
