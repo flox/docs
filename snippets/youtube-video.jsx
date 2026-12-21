@@ -18,10 +18,9 @@ export const YouTubeVideo = ({ id, title, poster }) => {
     }
   }, [])
   useEffect(() => {
-    if (!poster) return
+    if (!poster || !poster.startsWith('/') || poster.startsWith('//')) return
     const underDocs = /^\/docs(\/|$)/.test(window.location.pathname)
-    const rootRelative = poster.startsWith('/') && !poster.startsWith('//')
-    const src = underDocs && rootRelative ? `/docs${poster}` : poster
+    const src = underDocs ? `/docs${poster}` : poster
     const image = new window.Image()
     image.onload = () => setPosterUrl(src)
     image.src = src
