@@ -60,6 +60,20 @@ order. Subscribe to the [RSS feed](https://flox.dev/docs/changelog/rss.xml) to f
 </Update>
 {/* changelog-id: flox/flox@v1.21.1 */}
 
+<Update label="December 8">
+  ## Edit an environment's systems on FloxHub
+
+  Anyone who can write to an environment can change the systems it
+  supports from its page on FloxHub, without the Flox CLI. The
+  **Edit systems** button beside the systems in the sidebar opens a
+  dialog with a checkbox for each system. Each save sets
+  `options.systems`, locks the environment again, and creates a new
+  generation, so the **Generations** tab can undo the change. Packages on an added system
+  can resolve to newer versions than the existing systems have. An
+  environment that includes other environments still needs `flox edit`.
+  See [Environment Detail page](/concepts/floxhub#environment-detail-page).
+</Update>
+
 <Update label="December 1" description="v1.21.0">
   ## Set up auto-activation without activating an environment
 
