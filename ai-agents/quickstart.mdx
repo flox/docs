@@ -43,26 +43,28 @@ flox config --set features.beta true
 ## Build the stack
 
 The environment holds everything the agent gets.
-Make a folder for the stack and create an environment in it:
+Create it on FloxHub, so it isn't tied to one project folder.
+Replace `<owner>` with your FloxHub handle:
 
-```bash
-mkdir my-agent && cd my-agent && flox init
+```console
+$ flox init -r <owner>/my-agent
 ```
 
 Install the harness, a plugin, and the `flox agent` extension:
 
-```bash
-flox install agent-stacks/claude-code agent-stacks/agent-plugin-frontend-design flox/flox-agent
+```console
+$ flox install -r <owner>/my-agent agent-stacks/claude-code agent-stacks/agent-plugin-frontend-design flox/flox-agent
 ```
 
 - `agent-stacks/claude-code` is the harness: the Claude Code program.
 - `agent-stacks/agent-plugin-frontend-design` is an agent plugin with a skill for building polished web interfaces.
 - `flox/flox-agent` provides the `flox agent` command.
 
-Activating the environment puts its packages, including `flox agent`, on your `PATH`:
+Go to the project you want the agent to work in and activate the environment.
+That puts its packages, including `flox agent`, on your `PATH`:
 
-```bash
-flox activate
+```console
+$ flox activate -r <owner>/my-agent
 ```
 
 ## Inspect the stack
@@ -136,8 +138,8 @@ Ask Claude Code to build a page, and it uses the `frontend-design` skill.
 A sandbox limits what the agent can reach once it runs.
 It's a package too, so install one:
 
-```bash
-flox install agent-stacks/agent-sandbox-srt
+```console
+$ flox install -r <owner>/my-agent agent-stacks/agent-sandbox-srt
 ```
 
 Then pass `--sandbox` between `launch` and the harness name:
@@ -162,8 +164,8 @@ See [Launch an agent in a sandbox](/ai-agents/guides/launch-in-a-sandbox) to all
 The stack isn't tied to one vendor.
 A harness is a package like any other, so add Pi next to Claude Code:
 
-```bash
-flox install agent-stacks/pi
+```console
+$ flox install -r <owner>/my-agent agent-stacks/pi
 ```
 
 Pi works with the model provider you choose.
@@ -201,14 +203,14 @@ The first time, type `/login` in Pi to pick a model provider.
 ## Reproduce the stack anywhere
 
 Everything you installed is pinned in the environment's lockfile: both harnesses, the plugin, and the sandbox.
-Push the environment to FloxHub:
+Your installs changed the copy on this machine.
+Push them to FloxHub:
 
-```bash
-flox push
+```console
+$ flox push -r <owner>/my-agent
 ```
 
-Then start the same stack from any other project, on this machine or another one.
-Replace `<owner>` with your FloxHub handle:
+Then start the same stack from any other project, on this machine or another one:
 
 ```console
 $ cd ~/another-project
@@ -228,9 +230,9 @@ Browse the available plugins with [`flox search`](/man/flox-search):
 flox search agent-plugin
 ```
 
-Install another one with [`flox install`](/man/flox-install), or remove one with [`flox uninstall`](/man/flox-uninstall).
+Install another one with [`flox install -r`](/man/flox-install), or remove one with [`flox uninstall -r`](/man/flox-uninstall).
 The next `flox agent launch` picks up the change.
-Run `flox push` again to send it to FloxHub.
+Run `flox push -r <owner>/my-agent` again to send it to FloxHub.
 
 ## If something is missing
 
